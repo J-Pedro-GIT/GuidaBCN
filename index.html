@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audioguida Barcellona</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --ink:#1f1b16; --muted:#6b6258; --line:#e6dfd3; --accent:#b4531a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#17140f; --card:#221e18; --ink:#f1ece4; --muted:#a79d90; --line:#3a342b; --accent:#e58a4f; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+h1{font-size:1.35rem;margin:0}
+.flags{display:flex;gap:8px}
+.flag{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:3px;cursor:pointer;line-height:0}
+.flag[aria-pressed="true"]{border-color:var(--accent)}
+.flag svg{width:36px;height:24px;border-radius:3px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip small{display:block;color:var(--muted);font-size:.72rem;line-height:1.2}
+.chip[aria-pressed="true"]{border-color:var(--zc);background:var(--zc);color:#fff}
+.chip[aria-pressed="true"] small{color:#fff;opacity:.9}
+#map{height:300px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+#mapmsg{color:var(--muted);font-size:.9rem;padding:8px 0}
+.zoneinfo{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--zc,var(--accent));border-radius:12px;padding:12px 14px;margin:12px 0}
+.zoneinfo h2{margin:0 0 4px;font-size:1.15rem}
+.zoneinfo p{margin:4px 0;color:var(--muted);font-size:.95rem}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--accent);color:#fff;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.card h3{margin:0;padding:12px 14px 4px;font-size:1.05rem}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--zc);color:#fff;align-items:center;justify-content:center;font-size:.85rem;margin-right:8px;vertical-align:middle}
+figure{margin:0}
+figure img{display:block;width:100%;max-height:260px;object-fit:cover;background:var(--line)}
+figcaption{font-size:.72rem;color:var(--muted);padding:4px 14px}
+figcaption a{color:inherit}
+.block{padding:8px 14px 12px;border-top:1px solid var(--line)}
+.block h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.block p{margin:0 0 8px}
+.play{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.play[data-on="1"]{background:#c92a2a}
+.kids h4{color:#2b8a3e}
+.credits{font-size:.78rem;color:var(--muted);margin-top:24px}
+.credits li{margin:2px 0}
+.note{font-size:.85rem;color:var(--muted)}
+.food{margin:18px 0}
+.food h3{margin:0 0 4px;font-size:1.1rem}
+.foodcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.foodcard p{margin:6px 0 10px}
+.fk{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #868e96;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.mk{width:26px;height:26px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <div class="flags" role="group" aria-label="Lingua / Idioma">
+      <button class="flag" id="f-it" aria-label="Italiano" aria-pressed="true">
+        <svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>
+      </button>
+      <button class="flag" id="f-es" aria-label="Español" aria-pressed="false">
+        <svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="chips" id="chips"></div>
+  <div id="map" role="region" aria-label="Mappa"></div>
+  <div id="mapmsg"></div>
+  <div class="zoneinfo" id="zoneinfo"></div>
+  <div id="stops"></div>
+  <div class="credits"><strong id="credtitle"></strong><ul id="credits"></ul></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+
+/* ---------- Foto (Wikimedia Commons, licenze libere) ---------- */
+const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+const IMG = {
+  gracia_vila:{src:W+"c/cc/509_Festa_Major_de_Gr%C3%A0cia_2023_%28Barcelona%29%2C_pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia.jpg/960px-509_Festa_Major_de_Gr%C3%A0cia_2023_%28Barcelona%29%2C_pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia.jpg",page:"https://commons.wikimedia.org/wiki/File:509_Festa_Major_de_Gr%C3%A0cia_2023_(Barcelona),_pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia.jpg",artist:"Enric",lic:"CC BY-SA 4.0"},
+  pg_ingresso:{src:W+"b/bf/Park_G%C3%BCell_-_Pabell%C3%B3n_de_entrada.jpg/960px-Park_G%C3%BCell_-_Pabell%C3%B3n_de_entrada.jpg",page:"https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_-_Pabell%C3%B3n_de_entrada.jpg",artist:"Imelenchon",lic:"Public domain"},
+  pg_drago:{src:W+"b/b7/Barcelona_Parc_G%C3%BCell_el_drac.jpg/960px-Barcelona_Parc_G%C3%BCell_el_drac.jpg",page:"https://commons.wikimedia.org/wiki/File:Barcelona_Parc_G%C3%BCell_el_drac.jpg",artist:"Isiwal",lic:"CC BY-SA 3.0"},
+  pg_sala:{src:W+"e/e2/Park_G%C3%BCell_Hypostyle_Hall_01.jpg/960px-Park_G%C3%BCell_Hypostyle_Hall_01.jpg",page:"https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_Hypostyle_Hall_01.jpg",artist:"Joe Mabel",lic:"CC BY-SA 4.0"},
+  pg_panca:{src:W+"0/0d/Serpentine_Bench_in_Park_G%C3%BCell_%282924748275%29.jpg/960px-Serpentine_Bench_in_Park_G%C3%BCell_%282924748275%29.jpg",page:"https://commons.wikimedia.org/wiki/File:Serpentine_Bench_in_Park_G%C3%BCell_(2924748275).jpg",artist:"Andy Mitchell",lic:"CC BY-SA 2.0"},
+  pg_casa:{src:W+"4/41/Casa_Museu_Gaud%C3%AD%2C_Park_G%C3%BCell_-_01.jpg/960px-Casa_Museu_Gaud%C3%AD%2C_Park_G%C3%BCell_-_01.jpg",page:"https://commons.wikimedia.org/wiki/File:Casa_Museu_Gaud%C3%AD,_Park_G%C3%BCell_-_01.jpg",artist:"Amontero",lic:"CC BY-SA 4.0"},
+  boqueria:{src:W+"f/f3/Entrance_to_Mercat_de_la_Boqueria_%2801%29.jpg/960px-Entrance_to_Mercat_de_la_Boqueria_%2801%29.jpg",page:"https://commons.wikimedia.org/wiki/File:Entrance_to_Mercat_de_la_Boqueria_(01).jpg",artist:"Moheen Reeyad",lic:"CC BY-SA 4.0"},
+  cattedrale:{src:W+"6/64/Main_facade_of_Barcelona_Cathedral_20171225.jpg/960px-Main_facade_of_Barcelona_Cathedral_20171225.jpg",page:"https://commons.wikimedia.org/wiki/File:Main_facade_of_Barcelona_Cathedral_20171225.jpg",artist:"Suicasmo",lic:"CC BY-SA 4.0"},
+  chiostro:{src:W+"7/79/Geese_at_the_Cathedral_Cloister_in_Barcelona.JPG/960px-Geese_at_the_Cathedral_Cloister_in_Barcelona.JPG",page:"https://commons.wikimedia.org/wiki/File:Geese_at_the_Cathedral_Cloister_in_Barcelona.JPG",artist:"Image tube",lic:"CC BY-SA 4.0"},
+  fira:{src:W+"2/29/2021_Fira_de_Santa_Ll%C3%BAcia_01.jpg/960px-2021_Fira_de_Santa_Ll%C3%BAcia_01.jpg",page:"https://commons.wikimedia.org/wiki/File:2021_Fira_de_Santa_Ll%C3%BAcia_01.jpg",artist:"Jordi Gili",lic:"CC BY-SA 4.0"},
+  smm:{src:W+"d/d2/Santa_Mar%C3%ADa_del_Mar_2992-HDR.jpg/960px-Santa_Mar%C3%ADa_del_Mar_2992-HDR.jpg",page:"https://commons.wikimedia.org/wiki/File:Santa_Mar%C3%ADa_del_Mar_2992-HDR.jpg",artist:"C messier",lic:"CC BY-SA 4.0"},
+  ciut:{src:W+"7/7d/Barcelona_Parc_Ciutadella_cascada.jpg/960px-Barcelona_Parc_Ciutadella_cascada.jpg",page:"https://commons.wikimedia.org/wiki/File:Barcelona_Parc_Ciutadella_cascada.jpg",artist:"Isiwal",lic:"CC BY-SA 3.0"},
+  arc:{src:W+"8/8d/Barcelona_Arc_de_Triomf.jpg/960px-Barcelona_Arc_de_Triomf.jpg",page:"https://commons.wikimedia.org/wiki/File:Barcelona_Arc_de_Triomf.jpg",artist:"Daniel Kraft",lic:"CC BY-SA 3.0"},
+  sf_nat:{src:W+"c/c4/Sagrada_Fam%C3%ADlia_Nativity_Fa%C3%A7ade_from_Ground%2C_Barcelona%2C_2023.jpg/960px-Sagrada_Fam%C3%ADlia_Nativity_Fa%C3%A7ade_from_Ground%2C_Barcelona%2C_2023.jpg",page:"https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia_Nativity_Fa%C3%A7ade_from_Ground,_Barcelona,_2023.jpg",artist:"Julian Lupyan",lic:"CC0"},
+  sf_pass:{src:W+"d/d5/Lamenting_Peter_-_Sagrada_Familia_-_Barcelona_2014.JPG/960px-Lamenting_Peter_-_Sagrada_Familia_-_Barcelona_2014.JPG",page:"https://commons.wikimedia.org/wiki/File:Lamenting_Peter_-_Sagrada_Familia_-_Barcelona_2014.JPG",artist:"José Luiz",lic:"CC BY-SA 3.0"},
+  sf_int:{src:W+"a/a6/Nave_of_Sagrada_Fam%C3%ADlia%2C_Barcelona%2C_2023.jpg/960px-Nave_of_Sagrada_Fam%C3%ADlia%2C_Barcelona%2C_2023.jpg",page:"https://commons.wikimedia.org/wiki/File:Nave_of_Sagrada_Fam%C3%ADlia,_Barcelona,_2023.jpg",artist:"Julian Lupyan",lic:"CC0"},
+  sf_cripta:{src:W+"6/69/Gauditomb.jpg/960px-Gauditomb.jpg",page:"https://commons.wikimedia.org/wiki/File:Gauditomb.jpg",artist:"Bocachete",lic:"Public domain"},
+  batllo:{src:W+"9/9d/Casa_Batll%C3%B3_fa%C3%A7ade.jpg/960px-Casa_Batll%C3%B3_fa%C3%A7ade.jpg",page:"https://commons.wikimedia.org/wiki/File:Casa_Batll%C3%B3_fa%C3%A7ade.jpg",artist:"Monumencelona30",lic:"CC BY-SA 4.0"},
+  pedrera:{src:W+"8/8a/Chimneys_-_Roof_of_Casa_Mil%C3%A0_-_Barcelona_2014.JPG/960px-Chimneys_-_Roof_of_Casa_Mil%C3%A0_-_Barcelona_2014.JPG",page:"https://commons.wikimedia.org/wiki/File:Chimneys_-_Roof_of_Casa_Mil%C3%A0_-_Barcelona_2014.JPG",artist:"José Luiz",lic:"CC BY-SA 3.0"}
+};
+
+Object.keys(IMG).forEach(k => { IMG[k].src = "foto/" + k + ".jpg"; });
+
+/* ---------- Testi interfaccia ---------- */
+const UI = {
+  it:{title:"Audioguida Barcellona", kids:"Per i piccoli", adults:"Per i grandi", play:"▶ Ascolta", stop:"■ Stop",
+      maps:"Apri il percorso in Google Maps", food:"Dove mangiare", foodnote:"Locali previsti nel piano. Indirizzi, orari e giorni di chiusura sono da verificare. Sulla mappa sono segnati con la forchetta e non fanno parte del percorso.", credits:"Crediti foto (Wikimedia Commons)",
+      nomap:"La mappa interattiva ha bisogno di internet. I pulsanti di Google Maps funzionano comunque.",
+      approx:"Le posizioni sulla mappa sono approssimative.", novoice:"Questo dispositivo non ha una voce italiana: la lettura potrebbe usare una voce diversa."},
+  es:{title:"Audioguía de Barcelona", kids:"Para los pequeños", adults:"Para los mayores", play:"▶ Escuchar", stop:"■ Parar",
+      maps:"Abrir la ruta en Google Maps", food:"Dónde comer", foodnote:"Locales previstos en el plan. Direcciones, horarios y días de cierre por comprobar. En el mapa aparecen con el tenedor y no forman parte de la ruta.", credits:"Créditos de las fotos (Wikimedia Commons)",
+      nomap:"El mapa interactivo necesita internet. Los botones de Google Maps funcionan igualmente.",
+      approx:"Las posiciones en el mapa son aproximadas.", novoice:"Este dispositivo no tiene voz en español: la lectura podría usar otra voz."}
+};
+
+/* ---------- Dati: zone e tappe ---------- */
+const ZONES = [
+{ id:"gracia", color:"#d9480f",
+  day:{it:"Dom 6 · pomeriggio", es:"Dom 6 · tarde"},
+  name:{it:"Gràcia", es:"Gràcia"},
+  info:{it:"Circa 1 ora. Dalla Plaça de la Vila alla Plaça del Sol sono pochi minuti a piedi. Si fa piano, dopo il viaggio.",
+        es:"Aprox. 1 hora. De la Plaça de la Vila a la Plaça del Sol hay pocos minutos a pie. Con calma, tras el viaje."},
+  stops:[
+  { id:"gracia_vila", lat:41.40026, lon:2.15743, img:"gracia_vila",
+    title:{it:"Plaça de la Vila: un paese dentro la città", es:"Plaça de la Vila: un pueblo dentro de la ciudad"},
+    kids:{it:"Sapevi che Gràcia, fino a poco più di cent'anni fa, non faceva parte di Barcellona? Era un paese con il suo sindaco, la sua piazza e la sua torre dell'orologio, proprio qui. Ogni agosto, per la festa, i vicini trasformano le loro strade: costruiscono decorazioni giganti con cartone, plastica e lampadine, e fanno a gara a chi fa la più bella. Immagina la tua via trasformata in una giungla, o in un fondale marino!",
+          es:"¿Sabías que Gràcia, hasta hace poco más de cien años, no formaba parte de Barcelona? Era un pueblo con su alcalde, su plaza y su torre del reloj, justo aquí. Cada agosto, durante la fiesta, los vecinos transforman sus calles: construyen decoraciones gigantes con cartón, plástico y bombillas, y compiten por la más bonita. ¡Imagina tu calle convertida en una selva o en el fondo del mar!"},
+    adults:{it:"Gràcia fu un comune indipendente fino al 1897, quando venne annessa a Barcellona. Questa piazza era il cuore del paese, con il municipio e la sua torre dell'orologio, ancora oggi simbolo del quartiere. Il carattere di villaggio è rimasto: piazze pedonali, botteghe, bar. Ogni agosto la Festa Major de Gràcia riempie le vie di decorazioni fatte a mano dai vicini, in un concorso tra strade molto sentito.",
+            es:"Gràcia fue un municipio independiente hasta 1897, cuando fue anexionado a Barcelona. Esta plaza era el corazón del pueblo, con el ayuntamiento y su torre del reloj, todavía hoy símbolo del barrio. El carácter de pueblo se ha conservado: plazas peatonales, tiendas, bares. Cada agosto la Festa Major de Gràcia llena las calles de decoraciones hechas a mano por los vecinos, en un concurso entre calles muy querido."} },
+  { id:"gracia_sol", lat:41.40176, lon:2.15678, img:null,
+    title:{it:"Plaça del Sol: il salotto del quartiere", es:"Plaça del Sol: el salón del barrio"},
+    kids:{it:"Questa è una delle piazze più allegre di Gràcia. Qui niente macchine: i bambini corrono, i vicini si salutano, e il pomeriggio è un via vai di gente con un gelato o una bibita in mano. Gioco: chi trova per primo un cane, una bicicletta e una persona che suona uno strumento? Durante la festa di agosto, qui ci sono concerti e giochi per tutti.",
+          es:"Esta es una de las plazas más alegres de Gràcia. Aquí no hay coches: los niños corren, los vecinos se saludan y por la tarde hay un ir y venir de gente con un helado o un refresco en la mano. Juego: ¿quién encuentra primero un perro, una bicicleta y a alguien que toque un instrumento? Durante la fiesta de agosto aquí hay conciertos y juegos para todos."},
+    adults:{it:"Plaça del Sol è uno dei luoghi dove si capisce meglio la vita di Gràcia: tavolini all'aperto, famiglie, ragazzi, musica. È un esempio di come il quartiere viva la strada come estensione di casa. Durante la Festa Major ospita concerti e tradizioni popolari. Un buon posto per una sosta e una cena tranquilla dopo l'arrivo.",
+            es:"La Plaça del Sol es uno de los lugares donde mejor se entiende la vida de Gràcia: terrazas, familias, jóvenes, música. Es un ejemplo de cómo el barrio vive la calle como una extensión de casa. Durante la Festa Major acoge conciertos y tradiciones populares. Un buen sitio para una pausa y una cena tranquila tras la llegada."} }
+  ]},
+
+{ id:"parkguell", color:"#2f9e44",
+  day:{it:"Dom 6 · pomeriggio", es:"Dom 6 · tarde"},
+  name:{it:"Park Güell", es:"Park Güell"},
+  info:{it:"Circa 2 ore. Percorso: ingresso, Scalinata del Drago, Sala delle Colonne, piazza e panca, Casa Museo. Ingresso a orario e sole che tramonta presto a dicembre: controllate biglietto e orario di chiusura.",
+        es:"Aprox. 2 horas. Recorrido: entrada, Escalinata del Dragón, Sala de las Columnas, plaza y banco, Casa Museo. Entrada con hora y el sol se pone pronto en diciembre: comprobad entrada y hora de cierre."},
+  stops:[
+  { id:"pg_ingresso", lat:41.41398, lon:2.15245, img:"pg_ingresso",
+    title:{it:"Ingresso: le casette di marzapane", es:"Entrada: las casitas de mazapán"},
+    kids:{it:"Guarda le due casette all'ingresso: sembrano uscite dalla fiaba di Hansel e Gretel, con i tetti ondulati e le torri a forma di fungo. Quale ti sembra la casa di marzapane? Tutto il parco doveva diventare un quartiere speciale, dove le famiglie vivessero in mezzo al verde.",
+          es:"Mira las dos casitas de la entrada: parecen salidas del cuento de Hansel y Gretel, con tejados ondulados y torres en forma de seta. ¿Cuál te parece la casa de mazapán? Todo el parque iba a ser un barrio especial, donde las familias vivieran rodeadas de naturaleza."},
+    adults:{it:"Il conte Eusebi Güell, mecenate di Gaudí, voleva creare una città-giardino di lusso su modello inglese: per questo il nome è 'Park' all'inglese. Erano previsti circa sessanta lotti, ma ne furono venduti pochissimi. Nel 1926 il parco passò al Comune. È Patrimonio mondiale UNESCO dal 1984, insieme ad altre opere di Gaudí.",
+            es:"El conde Eusebi Güell, mecenas de Gaudí, quería crear una ciudad-jardín de lujo inspirada en el modelo inglés: de ahí el nombre 'Park' en inglés. Se preveían unas sesenta parcelas, pero se vendieron muy pocas. En 1926 el parque pasó al Ayuntamiento. Es Patrimonio Mundial de la UNESCO desde 1984, junto con otras obras de Gaudí."} },
+  { id:"pg_drago", lat:41.41420, lon:2.15270, img:"pg_drago",
+    title:{it:"La Scalinata del Drago", es:"La Escalinata del Dragón"},
+    kids:{it:"Ecco il famoso drago di mosaico! In realtà molti dicono che sia una salamandra, o una lucertola. Il suo corpo è fatto di tanti pezzetti di ceramica colorata: prova a contare quanti colori vedi. E un indovinello: da dove arriva l'acqua della fontana? Dalla pioggia! Gaudí la raccoglieva dalla grande piazza sopra di noi.",
+          es:"¡Aquí está el famoso dragón de mosaico! En realidad, muchos dicen que es una salamandra o una lagartija. Su cuerpo está hecho de muchos trocitos de cerámica de colores: intenta contar cuántos colores ves. Y una adivinanza: ¿de dónde viene el agua de la fuente? ¡De la lluvia! Gaudí la recogía de la gran plaza que tenemos encima."},
+    adults:{it:"Il mosaico è fatto in 'trencadís', la tecnica dei frammenti di ceramica spezzata, spesso piastrelle di scarto riutilizzate. Fu sviluppata da Gaudí con il suo collaboratore Josep Maria Jujol, che lavorò molto a Park Güell. Il drago, in realtà salamandra o lucertola, è diventato il simbolo del parco, ed è anche una fontana, parte del sistema che raccoglie la pioggia dalla piazza.",
+            es:"El mosaico está hecho en 'trencadís', la técnica de fragmentos de cerámica rota, a menudo azulejos de desecho reutilizados. La desarrolló Gaudí con su colaborador Josep Maria Jujol, que trabajó mucho en el Park Güell. El dragón, en realidad salamandra o lagartija, se ha convertido en el símbolo del parque, y es también una fuente, parte del sistema que recoge la lluvia de la plaza."} },
+  { id:"pg_sala", lat:41.41437, lon:2.15270, img:"pg_sala",
+    title:{it:"La Sala delle Colonne", es:"La Sala de las Columnas"},
+    kids:{it:"Sai che questa sala si chiama anche Sala delle Cento Colonne? Ma le colonne sono 86! Sono vuote: l'acqua piovana scende dentro come in un tubo, fino a una cisterna sotto terra. Guarda in alto: tra le volte ci sono grandi dischi di mosaico colorato. Gioco: chi trova il più bello?",
+          es:"¿Sabías que esta sala se llama también Sala de las Cien Columnas? ¡Pero las columnas son 86! Son huecas: el agua de lluvia baja por dentro como por un tubo, hasta una cisterna bajo tierra. Mira hacia arriba: entre las bóvedas hay grandes discos de mosaico de colores. Juego: ¿quién encuentra el más bonito?"},
+    adults:{it:"La sala doveva essere il mercato coperto del quartiere residenziale, con colonne doriche ispirate all'architettura greca. Il tetto è la grande piazza superiore: l'acqua piovana filtra e scende lungo le colonne cave verso una cisterna. I medaglioni decorativi sul soffitto sono in gran parte opera di Jujol.",
+            es:"La sala iba a ser el mercado cubierto del barrio residencial, con columnas dóricas inspiradas en la arquitectura griega. El techo es la gran plaza superior: el agua de lluvia se filtra y baja por las columnas huecas hacia una cisterna. Los medallones decorativos del techo son en gran parte obra de Jujol."} },
+  { id:"pg_panca", lat:41.41450, lon:2.15277, img:"pg_panca",
+    title:{it:"La piazza e la panca serpentina", es:"La plaza y el banco serpentina"},
+    kids:{it:"Questa panca è lunghissima, più di cento metri, e ondeggia come un serpente! Si racconta che Gaudí fece sedere un operaio nel gesso bagnato per trovare la forma più comoda per la schiena. Provate a sedervi: ci sta bene? Ogni curva è un angolino per chiacchierare, e da qui si vede la città fino al mare.",
+          es:"¡Este banco es larguísimo, más de cien metros, y ondula como una serpiente! Se cuenta que Gaudí hizo sentar a un obrero sobre yeso mojado para encontrar la forma más cómoda para la espalda. Probad a sentaros: ¿se está bien? Cada curva es un rinconcito para charlar, y desde aquí se ve la ciudad hasta el mar."},
+    adults:{it:"La grande piazza, la Plaça de la Natura, è il tetto della Sala delle Colonne. La panca ondulata, rivestita di trencadís, è un capolavoro di ergonomia e di colore: le curve creano piccoli angoli per conversare. La leggenda dell'operaio seduto nel gesso è molto popolare, ma si tramanda più che documentata. La vista abbraccia la città e il mare.",
+            es:"La gran plaza, la Plaça de la Natura, es el techo de la Sala de las Columnas. El banco ondulado, revestido de trencadís, es una obra maestra de ergonomía y color: las curvas crean pequeños rincones para conversar. La leyenda del obrero sentado en el yeso es muy popular, pero se transmite más que se documenta. La vista abarca la ciudad y el mar."} },
+  { id:"pg_casa", lat:41.41492, lon:2.15371, img:"pg_casa",
+    title:{it:"Casa Museo Gaudí", es:"Casa Museo Gaudí"},
+    kids:{it:"Qui ha vissuto Gaudí per quasi vent'anni! Dentro ci sono mobili disegnati da lui: sedie con forme morbide, pensate per stare comodi. Cerca la sua stanza: era molto semplice, per un genio! Pensa: l'uomo che ha disegnato una basilica gigante viveva in una casetta rosa.",
+          es:"¡Aquí vivió Gaudí casi veinte años! Dentro hay muebles diseñados por él: sillas con formas suaves, pensadas para estar cómodos. Busca su habitación: ¡era muy sencilla para un genio! Piensa: el hombre que diseñó una basílica gigante vivía en una casita rosa."},
+    adults:{it:"La casa fu costruita nel 1904 su progetto di Francesc Berenguer, collaboratore di Gaudí, come casa-modello per attirare acquirenti, che non arrivarono. Gaudí la comprò e vi abitò dal 1906 al 1925, poi si trasferì nel cantiere della Sagrada Família. Oggi ospita mobili, disegni e oggetti legati alla sua vita.",
+            es:"La casa se construyó en 1904 según proyecto de Francesc Berenguer, colaborador de Gaudí, como casa modelo para atraer compradores, que no llegaron. Gaudí la compró y vivió en ella de 1906 a 1925; luego se mudó a las obras de la Sagrada Família. Hoy alberga muebles, dibujos y objetos ligados a su vida."} }
+  ]},
+
+{ id:"gotic", color:"#1971c2",
+  day:{it:"Lun 7 · mattina", es:"Lun 7 · mañana"},
+  name:{it:"Barri Gòtic", es:"Barri Gòtic"},
+  info:{it:"Circa 2 ore. Boqueria, poi 10 minuti a piedi fino alla Cattedrale, con chiostro e mercatino. Lunedì mattina la Boqueria è aperta.",
+        es:"Aprox. 2 horas. La Boqueria, luego 10 minutos a pie hasta la Catedral, con claustro y mercadillo. El lunes por la mañana la Boqueria está abierta."},
+  stops:[
+  { id:"boqueria", lat:41.38174, lon:2.17159, img:"boqueria",
+    title:{it:"La Boqueria: il mercato dei colori", es:"La Boqueria: el mercado de los colores"},
+    kids:{it:"Un mercato con frutta di tutti i colori! Trova un frutto che non hai mai visto. Pensa: già più di 800 anni fa, da queste parti si vendevano carne e cibo, appena fuori dalle antiche mura. Cerca all'ingresso l'insegna di vetro colorato e poi i banchi di dolci e di frutta pronta da bere.",
+          es:"¡Un mercado con frutas de todos los colores! Encuentra una fruta que no hayas visto nunca. Piensa: ya hace más de 800 años, por aquí se vendía carne y comida, justo fuera de las antiguas murallas. Busca en la entrada el letrero de cristal de colores y luego los puestos de dulces y fruta lista para beber."},
+    adults:{it:"Il Mercat de Sant Josep, noto come La Boqueria, ha origini documentate già nel 1217, quando si vendeva carne vicino a una porta delle mura. Il nome, secondo una spiegazione comune, deriva da 'boc', il caprone. Il mercato coperto prese forma nell'Ottocento (ufficialmente nel 1840), con la grande copertura in ferro. Oggi è molto turistico: i banchi migliori sono spesso più nel fondo.",
+            es:"El Mercat de Sant Josep, conocido como La Boqueria, tiene orígenes documentados ya en 1217, cuando se vendía carne cerca de una puerta de la muralla. El nombre, según una explicación común, deriva de 'boc', el macho cabrío. El mercado cubierto tomó forma en el siglo XIX (oficialmente en 1840), con la gran cubierta de hierro. Hoy es muy turístico: los mejores puestos suelen estar más al fondo."} },
+  { id:"cattedrale", lat:41.38398, lon:2.17619, img:"cattedrale",
+    title:{it:"La Cattedrale: una facciata più giovane di quanto sembri", es:"La Catedral: una fachada más joven de lo que parece"},
+    kids:{it:"Questa facciata sembra antichissima, ma in gran parte è più giovane di quanto pensi: fu finita tra la fine dell'Ottocento e i primi del Novecento, copiando lo stile gotico. Guarda in alto: guglie, statue, mostri di pietra. Quanti riesci a contare?",
+          es:"Esta fachada parece antiquísima, pero en gran parte es más joven de lo que piensas: se terminó entre finales del siglo XIX y principios del XX, copiando el estilo gótico. Mira hacia arriba: agujas, estatuas, monstruos de piedra. ¿Cuántos puedes contar?"},
+    adults:{it:"La Cattedrale della Santa Croce e di Santa Eulalia fu costruita soprattutto tra il XIII e il XV secolo, a partire dal 1298, sopra edifici più antichi. La facciata principale fu realizzata nell'Ottocento su disegni medievali; la guglia centrale fu completata nei primi anni del Novecento. Santa Eulàlia, una delle patrone della città, riposa nella cripta.",
+            es:"La Catedral de la Santa Cruz y Santa Eulalia se construyó sobre todo entre los siglos XIII y XV, a partir de 1298, sobre edificios más antiguos. La fachada principal se realizó en el siglo XIX sobre diseños medievales; la aguja central se completó a principios del siglo XX. Santa Eulàlia, una de las patronas de la ciudad, descansa en la cripta."} },
+  { id:"chiostro", lat:41.38413, lon:2.17650, img:"chiostro",
+    title:{it:"Il chiostro e le tredici oche", es:"El claustro y las trece ocas"},
+    kids:{it:"Nel chiostro vivono tredici oche bianche! Contale. Perché tredici? Si racconta che Eulàlia, una ragazza cristiana, avesse tredici anni quando fu martirizzata, e che avesse subito tredici tormenti. C'è anche chi dice che un tempo le oche facessero da guardia, perché fanno rumore quando vedono un estraneo. Nel chiostro c'è anche una fontana con San Giorgio.",
+          es:"¡En el claustro viven trece ocas blancas! Cuéntalas. ¿Por qué trece? Se cuenta que Eulàlia, una joven cristiana, tenía trece años cuando fue martirizada, y que sufrió trece tormentos. También hay quien dice que antes las ocas hacían de guardianas, porque arman ruido cuando ven a un extraño. En el claustro hay también una fuente con San Jorge."},
+    adults:{it:"Il chiostro, con magnolie, palme e una piccola fontana, è un'oasi di silenzio. Le tredici oche rimandano alla tradizione di Eulàlia, giovane martire del IV secolo secondo la leggenda, tredicenne e sottoposta a tredici supplizi. La tradizione è antica, ma l'origine esatta resta incerta.",
+            es:"El claustro, con magnolios, palmeras y una pequeña fuente, es un oasis de silencio. Las trece ocas remiten a la tradición de Eulàlia, joven mártir según la leyenda, de trece años y sometida a trece suplicios. La tradición es antigua, pero el origen exacto es incierto."} },
+  { id:"fira", lat:41.38390, lon:2.17560, img:"fira",
+    title:{it:"Il mercatino di Santa Llúcia e il Caga Tió", es:"El mercadillo de Santa Llúcia y el Caga Tió"},
+    kids:{it:"Cerca il Caga Tió: un tronco con la faccia sorridente e un cappello rosso! I bambini catalani lo 'nutrono' ogni giorno prima di Natale, lo coprono con una coperta e poi lo bastonano cantando una canzone perché 'faccia' i regali. E poi il caganer: un pastorello che si nasconde nel presepe e fa i suoi bisogni. Sì, è tutto vero, e porta fortuna!",
+          es:"¡Busca el Caga Tió: un tronco con cara sonriente y un gorro rojo! Los niños catalanes lo 'alimentan' cada día antes de Navidad, lo tapan con una manta y luego lo golpean cantando una canción para que 'haga' los regalos. Y luego el caganer: un pastorcillo que se esconde en el belén y hace sus necesidades. ¡Sí, es todo verdad, y trae suerte!"},
+    adults:{it:"La Fira de Santa Llúcia, dedicata alla santa del 13 dicembre, è una tradizione di oltre due secoli. Si vendono muschio, alberi di Natale e statuine per il presepe, compresi il caganer (simbolo di fertilità e buona sorte) e il Caga Tió. Le date del 2026 non sono confermate: controllate prima su firadesantallucia.com.",
+            es:"La Fira de Santa Llúcia, dedicada a la santa del 13 de diciembre, es una tradición de más de dos siglos. Se venden musgo, árboles de Navidad y figuras para el belén, incluidos el caganer (símbolo de fertilidad y buena suerte) y el Caga Tió. Las fechas de 2026 no están confirmadas: comprobadlas antes en firadesantallucia.com."} }
+  ]},
+
+{ id:"born", color:"#9c36b5",
+  day:{it:"Lun 7 · mattina", es:"Lun 7 · mañana"},
+  name:{it:"El Born e Ciutadella", es:"El Born y la Ciutadella"},
+  info:{it:"Circa 2 ore. Santa Maria del Mar, poi Parc de la Ciutadella, infine Arc de Triomf. Dalla Cattedrale a Santa Maria del Mar sono circa 7 minuti a piedi.",
+        es:"Aprox. 2 horas. Santa Maria del Mar, luego el Parc de la Ciutadella y por último el Arc de Triomf. De la Catedral a Santa Maria del Mar hay unos 7 minutos a pie."},
+  stops:[
+  { id:"smm", lat:41.38389, lon:2.18207, img:"smm",
+    title:{it:"Santa Maria del Mar: la chiesa del popolo", es:"Santa Maria del Mar: la iglesia del pueblo"},
+    kids:{it:"Questa chiesa fu costruita da persone comuni! I bastaixos erano i facchini del porto: portavano sulle spalle enormi pietre dal monte Montjuïc, ore e ore, un viaggio dopo l'altro. Per questo si dice che la chiesa è 'del popolo'. Dentro, guarda le colonne sottili e alte: sembrano tronchi di una foresta.",
+          es:"¡Esta iglesia la construyeron personas comunes! Los bastaixos eran los porteadores del puerto: llevaban a la espalda enormes piedras desde la montaña de Montjuïc, horas y horas, un viaje tras otro. Por eso se dice que la iglesia es 'del pueblo'. Dentro, mira las columnas finas y altas: parecen troncos de un bosque."},
+    adults:{it:"Fu costruita tra il 1329 e il 1383, tempi record per l'epoca, con le offerte dei marinai e dei mercanti del quartiere della Ribera. È l'esempio più puro del gotico catalano: grandi spazi, colonne ottagonali sottili e molta luce. Il romanzo 'La cattedrale del mare' di Ildefonso Falcones è ambientato qui.",
+            es:"Se construyó entre 1329 y 1383, tiempo récord para la época, con las ofrendas de los marineros y comerciantes del barrio de la Ribera. Es el ejemplo más puro del gótico catalán: grandes espacios, columnas octogonales finas y mucha luz. La novela 'La catedral del mar' de Ildefonso Falcones está ambientada aquí."} },
+  { id:"ciut", lat:41.38892, lon:2.18703, img:"ciut",
+    title:{it:"Parc de la Ciutadella: dalla fortezza al parco", es:"Parc de la Ciutadella: de fortaleza a parque"},
+    kids:{it:"Dove oggi ci sono prati e barche a remi, una volta c'era una fortezza con i cannoni puntati sulla città! I barcellonesi la odiavano, così la demolirono. Cerca la grande cascata: pare che Gaudí, ancora studente, abbia dato una mano. E nel parco c'è anche uno zoo.",
+          es:"¡Donde hoy hay praderas y barcas de remos, antes había una fortaleza con los cañones apuntando a la ciudad! Los barceloneses la odiaban, así que la derribaron. Busca la gran cascada: parece que Gaudí, aún estudiante, echó una mano. Y en el parque hay también un zoo."},
+    adults:{it:"La fortezza fu costruita dopo la Guerra di Successione, nel 1714, per volere di Filippo V, per controllare la città. Fu demolita a partire dal 1869 e il terreno divenne parco per l'Esposizione Universale del 1888, su progetto di Josep Fontserè. La Cascada monumentale è la sua opera più scenografica: si dice che Gaudí, studente, collaborasse al progetto. Oggi nel parco ha sede anche il Parlamento della Catalogna.",
+            es:"La fortaleza se construyó tras la Guerra de Sucesión, en 1714, por orden de Felipe V, para controlar la ciudad. Se derribó a partir de 1869 y el terreno se convirtió en parque para la Exposición Universal de 1888, según proyecto de Josep Fontserè. La Cascada monumental es su obra más escenográfica: se dice que Gaudí, estudiante, colaboró en el proyecto. Hoy en el parque tiene sede también el Parlamento de Cataluña."} },
+  { id:"arc", lat:41.39106, lon:2.18065, img:"arc",
+    title:{it:"Arc de Triomf: un arco per i visitatori", es:"Arc de Triomf: un arco para los visitantes"},
+    kids:{it:"Un arco di trionfo un po' strano: non festeggia una battaglia, ma una grande fiera! Fu costruito per accogliere i visitatori dell'Esposizione Universale del 1888. È di mattoni rossi, con decorazioni in stile moresco. Guarda le sculture: Barcellona che dà il benvenuto ai suoi ospiti.",
+          es:"Un arco de triunfo un poco raro: ¡no celebra una batalla, sino una gran feria! Se construyó para recibir a los visitantes de la Exposición Universal de 1888. Es de ladrillo rojo, con decoración de estilo neomudéjar. Mira las esculturas: Barcelona dando la bienvenida a sus invitados."},
+    adults:{it:"Progettato da Josep Vilaseca, l'arco fu l'ingresso monumentale all'Esposizione Universale del 1888. L'uso del mattone rosso e delle decorazioni neomudéjar lo distingue dai tipici archi trionfali. Un grande viale alberato, il Passeig de Lluís Companys, lo collega al parco.",
+            es:"Diseñado por Josep Vilaseca, el arco fue la entrada monumental a la Exposición Universal de 1888. El uso del ladrillo rojo y de la decoración neomudéjar lo distingue de los típicos arcos de triunfo. Un gran paseo arbolado, el Passeig de Lluís Companys, lo conecta con el parque."} }
+  ]},
+
+{ id:"sagrada", color:"#c2255c",
+  day:{it:"Lun 7 · pomeriggio", es:"Lun 7 · tarde"},
+  name:{it:"Sagrada Família", es:"Sagrada Família"},
+  info:{it:"1,5-2 ore. Prima l'esterno (Natività e Passione), poi l'interno. Se non trovate biglietti per l'interno, fate solo la parte esterna.",
+        es:"1,5-2 horas. Primero el exterior (Natividad y Pasión), luego el interior. Si no encontráis entradas para el interior, haced solo la parte exterior."},
+  stops:[
+  { id:"sf_nat", lat:41.40360, lon:2.17520, img:"sf_nat",
+    title:{it:"Esterno: la facciata della Natività", es:"Exterior: la fachada de la Natividad"},
+    kids:{it:"Questa facciata sembra una montagna di sabbia che si scioglie, piena di vita: piante, animali, uccelli, persino tartarughe! Cerca le due tartarughe alla base delle colonne: una di terra e una di mare. E in alto, un albero con tante colombe bianche. Gioco: chi trova più animali in cinque minuti?",
+          es:"Esta fachada parece una montaña de arena derritiéndose, llena de vida: plantas, animales, pájaros, ¡hasta tortugas! Busca las dos tortugas en la base de las columnas: una de tierra y otra de mar. Y arriba, un árbol con muchas palomas blancas. Juego: ¿quién encuentra más animales en cinco minutos?"},
+    adults:{it:"La Sagrada Família fu iniziata nel 1882 e Gaudí ne assunse la direzione nel 1883. La facciata della Natività è l'unica parte sostanzialmente realizzata sotto la sua guida. Racconta la nascita di Gesù attraverso la natura. Gaudí lavorava con calchi in gesso presi dal vero, da persone e animali. Il tempio è finanziato con donazioni, e solo nel 2019 ha ottenuto la licenza edilizia, dopo 137 anni.",
+            es:"La Sagrada Família se inició en 1882 y Gaudí asumió la dirección en 1883. La fachada de la Natividad es la única parte sustancialmente realizada bajo su dirección. Cuenta el nacimiento de Jesús a través de la naturaleza. Gaudí trabajaba con moldes de yeso tomados del natural, de personas y animales. El templo se financia con donaciones y solo en 2019 obtuvo la licencia de obras, tras 137 años."} },
+  { id:"sf_pass", lat:41.40360, lon:2.17360, img:"sf_pass",
+    title:{it:"Esterno: la facciata della Passione", es:"Exterior: la fachada de la Pasión"},
+    kids:{it:"Qui lo stile cambia all'improvviso: figure spigolose, quasi robot! Le ha fatte uno scultore moderno, Josep Maria Subirachs. Cerca il quadrato di numeri: sommando qualsiasi riga, colonna o diagonale si ottiene sempre 33, l'età di Gesù. Provate a fare il calcolo!",
+          es:"Aquí el estilo cambia de golpe: ¡figuras angulosas, casi robots! Las hizo un escultor moderno, Josep Maria Subirachs. Busca el cuadrado de números: sumando cualquier fila, columna o diagonal se obtiene siempre 33, la edad de Jesús. ¡Probad a hacer la cuenta!"},
+    adults:{it:"La facciata della Passione, sul lato opposto, ha un carattere drammatico, con scheletri e linee dure. Fu realizzata a partire dagli anni Ottanta dallo scultore Josep Maria Subirachs, e ha diviso l'opinione pubblica perché lontana dallo stile organico di Gaudí. Il quadrato magico con somma 33 è uno dei suoi dettagli più osservati.",
+            es:"La fachada de la Pasión, en el lado opuesto, tiene un carácter dramático, con esqueletos y líneas duras. Fue realizada a partir de los años ochenta por el escultor Josep Maria Subirachs, y dividió a la opinión pública por alejarse del estilo orgánico de Gaudí. El cuadrado mágico con suma 33 es uno de sus detalles más observados."} },
+  { id:"sf_int", lat:41.40360, lon:2.17440, img:"sf_int",
+    title:{it:"Interno: la foresta di pietra", es:"Interior: el bosque de piedra"},
+    kids:{it:"Entrando sembra di essere in una foresta di pietra: le colonne si dividono in rami come alberi per sorreggere il soffitto. Guarda la luce colorata: da un lato blu e verde, dall'altro rosso e arancio. Dove arriva la luce rosa del tramonto? E cerca di ascoltare: c'è un silenzio che fa quasi eco.",
+          es:"Al entrar parece que estás en un bosque de piedra: las columnas se dividen en ramas como árboles para sostener el techo. Mira la luz de colores: de un lado azul y verde, del otro rojo y naranja. ¿Dónde llega la luz rosada del atardecer? Y trata de escuchar: hay un silencio que casi hace eco."},
+    adults:{it:"Le colonne ramificate scaricano il peso senza contrafforti esterni, e i materiali cambiano per resistere ai carichi. La luce è parte del progetto: vetrate dai toni freddi da un lato e caldi dall'altro accompagnano il corso del sole. Il tempio fu consacrato da Benedetto XVI nel 2010 e proclamato basilica minore. Si attribuisce a Gaudí la frase: 'Il mio cliente non ha fretta'.",
+            es:"Las columnas ramificadas descargan el peso sin contrafuertes exteriores, y los materiales cambian para resistir las cargas. La luz forma parte del proyecto: vidrieras de tonos fríos en un lado y cálidos en el otro acompañan el curso del sol. El templo fue consagrado por Benedicto XVI en 2010 y proclamado basílica menor. Se atribuye a Gaudí la frase: 'Mi cliente no tiene prisa'."} },
+  { id:"sf_cripta", lat:41.40340, lon:2.17440, img:"sf_cripta",
+    title:{it:"La cripta e la storia di Gaudí", es:"La cripta y la historia de Gaudí"},
+    kids:{it:"Gaudí viveva in modo così semplice che, quando un tram lo investì, nessuno lo riconobbe e lo scambiarono per un mendicante! Ma quando si seppe chi era, tutta Barcellona venne al funerale. Oggi riposa qui sotto, nella cripta, dentro la sua grande opera. Fu l'incidente più triste della storia della città.",
+          es:"Gaudí vivía de forma tan sencilla que, cuando lo atropelló un tranvía, nadie lo reconoció y lo confundieron con un mendigo. Pero cuando se supo quién era, toda Barcelona acudió al funeral. Hoy descansa aquí abajo, en la cripta, dentro de su gran obra. Fue el accidente más triste de la historia de la ciudad."},
+    adults:{it:"Gaudí morì il 10 giugno 1926, dopo essere stato investito da un tram mentre andava a pregare. Le sue condizioni modeste fecero sì che non fosse riconosciuto subito, e fu portato in un ospedale per i poveri. È sepolto nella cripta, nel cuore della sua opera. L'accesso alla cripta può variare in base alle visite: controllate al momento.",
+            es:"Gaudí murió el 10 de junio de 1926, tras ser atropellado por un tranvía cuando iba a rezar. Su aspecto modesto hizo que no fuera reconocido enseguida, y fue llevado a un hospital para pobres. Está enterrado en la cripta, en el corazón de su obra. El acceso a la cripta puede variar según las visitas: comprobadlo en el momento."} }
+  ]},
+
+{ id:"passeig", color:"#0c8599",
+  day:{it:"Mar 8", es:"Mar 8"},
+  name:{it:"Passeig de Gràcia", es:"Passeig de Gràcia"},
+  info:{it:"2-3 ore. Casa Batlló, poi La Pedrera in poche centinaia di metri. Martedì 8 è festivo: prenotate gli ingressi. Guardate a terra: le piastrelle esagonali sono i 'panots' disegnati da Gaudí.",
+        es:"2-3 horas. Casa Batlló y luego La Pedrera a pocos cientos de metros. El martes 8 es festivo: reservad las entradas. Mirad al suelo: las baldosas hexagonales son los 'panots' diseñados por Gaudí."},
+  stops:[
+  { id:"batllo", lat:41.39170, lon:2.16491, img:"batllo",
+    title:{it:"Casa Batlló: la casa del drago", es:"Casa Batlló: la casa del dragón"},
+    kids:{it:"Guarda il tetto: sembra la schiena di un drago, con le scaglie di ceramica! La torretta con la croce è la lancia di San Giorgio che ha sconfitto il drago. I balconi sembrano maschere di carnevale, o teschi, e le colonne sono ossa: per questo la chiamano 'la casa delle ossa'. Dentro, il grande pozzo di luce è piastrellato di blu: più scuro in alto e più chiaro in basso.",
+          es:"Mira el tejado: ¡parece el lomo de un dragón, con escamas de cerámica! La torrecilla con la cruz es la lanza de San Jorge que venció al dragón. Los balcones parecen máscaras de carnaval, o calaveras, y las columnas son huesos: por eso la llaman 'la casa de los huesos'. Dentro, el gran patio de luces está revestido de azul: más oscuro arriba y más claro abajo."},
+    adults:{it:"Gaudí ristrutturò questo edificio tra il 1904 e il 1906 per Josep Batlló, industriale tessile: non è una costruzione nuova, ma una trasformazione di un edificio già esistente. Nell'Illa de la Discòrdia, giocando sulla parola 'mançana' (isolato e mela), stanno affiancati Casa Batlló, Casa Amatller di Puig i Cadafalch e Casa Lleó Morera di Domènech i Montaner: tre grandi architetti modernisti, tre stili. Il pozzo di luce è piastrellato di blu più scuro in alto, più chiaro in basso, per distribuire la luce.",
+            es:"Gaudí reformó este edificio entre 1904 y 1906 para Josep Batlló, industrial textil: no es una construcción nueva, sino la transformación de un edificio ya existente. En la Illa de la Discòrdia, jugando con la palabra 'mançana' (manzana y manzana de casas), están juntas la Casa Batlló, la Casa Amatller de Puig i Cadafalch y la Casa Lleó Morera de Domènech i Montaner: tres grandes arquitectos modernistas, tres estilos. El patio de luces está revestido de azul más oscuro arriba y más claro abajo, para repartir la luz."} },
+  { id:"pedrera", lat:41.39538, lon:2.16196, img:"pedrera",
+    title:{it:"La Pedrera: la cava di pietra", es:"La Pedrera: la cantera de piedra"},
+    kids:{it:"Guarda il tetto: i camini sembrano soldati con l'elmetto, c'è chi dice che somigliano ai soldati di Star Wars! La facciata sembra roccia scavata dal mare, con i balconi di ferro come alghe. Quando fu costruita, la gente la prese in giro e la chiamò 'la Pedrera', cioè 'la cava'. Il nome è rimasto!",
+          es:"Mira el tejado: ¡las chimeneas parecen soldados con casco, hay quien dice que se parecen a los soldados de Star Wars! La fachada parece roca excavada por el mar, con los balcones de hierro como algas. Cuando se construyó, la gente se burló y la llamó 'la Pedrera', es decir, 'la cantera'. ¡El nombre se quedó!"},
+    adults:{it:"Casa Milà fu costruita tra il 1906 e il 1912 per Pere Milà e Roser Segimon. La facciata in pietra non regge il peso dell'edificio, che poggia su pilastri e solai: per questo Gaudí poté disegnare liberamente curve e aperture. Il soprannome, 'la cava', nacque come presa in giro. Nella soffitta, centinaia di archi di mattoni disegnano uno spazio unico. È Patrimonio UNESCO dal 1984.",
+            es:"La Casa Milà se construyó entre 1906 y 1912 para Pere Milà y Roser Segimon. La fachada de piedra no soporta el peso del edificio, que descansa sobre pilares y forjados: por eso Gaudí pudo diseñar libremente curvas y aberturas. El apodo, 'la cantera', nació como burla. En el desván, cientos de arcos de ladrillo dibujan un espacio único. Es Patrimonio de la UNESCO desde 1984."} }
+  ]}
+];
+
+/* ---------- Dove mangiare (non fanno parte del percorso) ---------- */
+const FOOD = {
+  gracia:[
+    { name:"La Cervesera Artesana", lat:41.39913, lon:2.15795, addr:"Carrer de Sant Agustí 14",
+      desc:{it:"Brewpub storico, ampio e informale, con birre proprie e tapas. A cinque minuti a piedi da casa.",
+            es:"Brewpub histórico, amplio e informal, con cervezas propias y tapas. A cinco minutos a pie de casa."} },
+    { name:"La Rovira", lat:41.40556, lon:2.16049, addr:"Carrer de Rabassa 23",
+      desc:{it:"Bar di quartiere con birre artigianali a prezzi onesti, tapas e qualche tavolino fuori.",
+            es:"Bar de barrio con cervezas artesanales a precios honestos, tapas y alguna mesa fuera."} }
+  ],
+  gotic:[
+    { name:"Mercat de la Boqueria", lat:41.38174, lon:2.17159, addr:"La Rambla 91",
+      desc:{it:"Spuntini veloci, frutta e tapas. La domenica molti banchi sono chiusi: meglio lunedì.",
+            es:"Tentempiés rápidos, fruta y tapas. El domingo muchos puestos están cerrados: mejor el lunes."} },
+    { name:"Plaça Reial", lat:41.38012, lon:2.17534, addr:"Plaça Reial, Barri Gòtic",
+      desc:{it:"Piazza porticata e pedonale, a due minuti dall'Hostal Fernando, con ristoranti e tapas e spazio per i bambini.",
+            es:"Plaza porticada y peatonal, a dos minutos del Hostal Fernando, con restaurantes y tapas y espacio para los niños."} }
+  ],
+  born:[
+    { name:"Cal Pep", lat:41.38380, lon:2.18280, addr:"Plaça de les Olles 8",
+      desc:{it:"Bar di tapas nel Born. Conviene prenotare o arrivare presto.",
+            es:"Bar de tapas en el Born. Conviene reservar o llegar pronto."} },
+    { name:"Can Paixano (La Xampanyeria)", lat:41.38181, lon:2.18339, addr:"Carrer de la Reina Cristina 7",
+      desc:{it:"Cava della casa a prezzi bassissimi e panini caldi. Da verificare: potrebbe essere chiuso domenica 6 e martedì 8, quindi lunedì 7.",
+            es:"Cava de la casa a precios muy bajos y bocadillos calientes. Por comprobar: podría estar cerrado el domingo 6 y el martes 8, así que el lunes 7."} },
+    { name:"Passeig del Born", lat:41.38502, lon:2.18285, addr:"Passeig del Born",
+      desc:{it:"Viale pedonale e largo, pieno di locali con tavolini all'aperto per tapas e birre.",
+            es:"Paseo peatonal y ancho, lleno de locales con mesas al aire libre para tapas y cervezas."} }
+  ],
+  sagrada:[
+    { name:"Passeig de Sant Joan", lat:41.40055, lon:2.16745, addr:"Passeig de Sant Joan, tra Còrsega e Diagonal",
+      desc:{it:"Marciapiedi larghissimi, parchi giochi al centro del viale e molti bar con tavolini fuori: comodo per cenare tutti insieme.",
+            es:"Aceras anchísimas, parques infantiles en el centro del paseo y muchos bares con mesas fuera: cómodo para cenar todos juntos."} }
+  ],
+  passeig:[
+    { name:"Noumades", lat:41.39191, lon:2.17315, addr:"Carrer de Casp 55",
+      desc:{it:"14 spine di birre artigianali catalane, vini naturali, tapas e ambiente informale.",
+            es:"14 grifos de cervezas artesanales catalanas, vinos naturales, tapas y ambiente informal."} }
+  ]
+};
+
+/* ---------- Stato ---------- */
+let lang = "it";
+let zoneId = "gracia";
+let map = null, layer = null;
+try { lang = localStorage.getItem("bcn-lang") || "it"; } catch(e) {}
+if (lang !== "it" && lang !== "es") lang = "it";
+
+const $ = id => document.getElementById(id);
+const tr = o => o[lang];
+
+/* ---------- Voce ---------- */
+const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+let currentBtn = null;
+
+let audioEl = null;
+function stopSpeech(){
+  if (audioEl){ const a = audioEl; audioEl = null; a.pause(); }
+  if (synth) synth.cancel();
+  if (currentBtn){ currentBtn.dataset.on = "0"; currentBtn.textContent = UI[lang].play; currentBtn = null; }
+}
+function pickVoice(){
+  if (!synth) return null;
+  const base = lang === "it" ? "it" : "es";
+  const vs = synth.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(base));
+  return vs[0] || null;
+}
+function speak(text, btn){
+  if (!synth){ alert("Questo browser non supporta la lettura vocale."); return; }
+  const wasThis = currentBtn === btn;
+  stopSpeech();
+  if (wasThis) return;
+  const chunks = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  const voice = pickVoice();
+  currentBtn = btn;
+  btn.dataset.on = "1"; btn.textContent = UI[lang].stop;
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c.trim());
+    u.lang = lang === "it" ? "it-IT" : "es-ES";
+    if (voice) u.voice = voice;
+    u.rate = 0.95;
+    if (i === chunks.length - 1) u.onend = () => { if (currentBtn === btn) stopSpeech(); };
+    u.onerror = () => { if (currentBtn === btn && !synth.speaking) stopSpeech(); };
+    synth.speak(u);
+  });
+}
+/* Prova prima il file MP3 (cartella audio/); se manca o non parte, usa la voce del dispositivo. */
+function playTrack(id, type, text, btn){
+  const wasThis = currentBtn === btn;
+  stopSpeech();
+  if (wasThis) return;
+  currentBtn = btn; btn.dataset.on = "1"; btn.textContent = UI[lang].stop;
+  const a = new Audio("audio/" + id + "_" + type + "_" + lang + ".mp3");
+  audioEl = a;
+  const fallback = () => {
+    if (audioEl !== a) return;
+    audioEl = null; currentBtn = null;
+    speak(text, btn);
+  };
+  a.onended = () => { if (audioEl === a) stopSpeech(); };
+  a.onerror = fallback;
+  a.play().catch(fallback);
+}
+if (synth) synth.onvoiceschanged = () => {};
+
+/* ---------- Render ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function gmapsUrl(z){
+  const p = z.stops.map(s => s.lat + "," + s.lon);
+  const o = p[0], d = p[p.length-1];
+  const w = p.slice(1, -1).join("|");
+  return "https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d +
+         (w ? "&waypoints=" + encodeURIComponent(w) : "") + "&travelmode=walking";
+}
+
+function foodHtml(z){
+  const list = FOOD[z.id] || [];
+  if (!list.length) return "";
+  return `<section class="food"><h3>🍴 ${esc(UI[lang].food)}</h3><p class="note">${esc(UI[lang].foodnote)}</p>` +
+    list.map(f => `<div class="foodcard"><strong>${esc(f.name)}</strong><br><span class="note">${esc(f.addr)}</span><p>${esc(tr(f.desc))}</p>` +
+      `<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lon}">Google Maps</a></div>`).join("") +
+    `</section>`;
+}
+
+function renderChips(){
+  $("chips").innerHTML = ZONES.map(z =>
+    `<button class="chip" style="--zc:${z.color}" data-z="${z.id}" aria-pressed="${z.id===zoneId}">${esc(tr(z.name))}<small>${esc(tr(z.day))}</small></button>`
+  ).join("");
+  $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { stopSpeech(); zoneId = b.dataset.z; render(); });
+}
+
+function renderZone(){
+  const z = ZONES.find(x => x.id === zoneId);
+  const root = document.documentElement;
+  root.style.setProperty("--zc", z.color);
+  $("zoneinfo").innerHTML =
+    `<h2>${esc(tr(z.name))} · ${esc(tr(z.day))}</h2><p>${esc(tr(z.info))}</p>` +
+    `<p><a class="btn" target="_blank" rel="noopener" href="${gmapsUrl(z)}">${esc(UI[lang].maps)}</a></p>` +
+    `<p class="note">${esc(UI[lang].approx)}</p>`;
+  $("stops").innerHTML = z.stops.map((s, i) => {
+    const im = s.img ? IMG[s.img] : null;
+    const fig = im ? `<figure><img src="${im.src}" alt="${esc(tr(s.title))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>Foto: ${esc(im.artist)}, ${esc(im.lic)} · <a href="${im.page}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : "";
+    return `<article class="card" id="st-${s.id}" style="--zc:${z.color}">
+      <h3><span class="num">${i+1}</span>${esc(tr(s.title))}</h3>${fig}
+      <div class="block kids"><h4>${esc(UI[lang].kids)} <button class="play" data-t="kids" data-s="${s.id}">${esc(UI[lang].play)}</button></h4><p>${esc(tr(s.kids))}</p></div>
+      <div class="block"><h4>${esc(UI[lang].adults)} <button class="play" data-t="adults" data-s="${s.id}">${esc(UI[lang].play)}</button></h4><p>${esc(tr(s.adults))}</p></div>
+    </article>`;
+  }).join("") + foodHtml(z);
+  $("stops").querySelectorAll(".play").forEach(b => b.onclick = () => {
+    const s = z.stops.find(x => x.id === b.dataset.s);
+    playTrack(s.id, b.dataset.t, tr(s[b.dataset.t]), b);
+  });
+}
+
+function renderMap(){
+  if (typeof L === "undefined"){ $("mapmsg").textContent = UI[lang].nomap; $("map").style.display = "none"; return; }
+  const z = ZONES.find(x => x.id === zoneId);
+  if (!map){
+    map = L.map("map", { scrollWheelZoom:false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, attribution:"© OpenStreetMap" }).addTo(map);
+  }
+  if (layer) layer.remove();
+  layer = L.layerGroup().addTo(map);
+  const pts = z.stops.map(s => [s.lat, s.lon]);
+  L.polyline(pts, { color:z.color, weight:4, opacity:.75, dashArray:"6 8" }).addTo(layer);
+  z.stops.forEach((s, i) => {
+    const icon = L.divIcon({ className:"", html:`<div class="mk" style="background:${z.color}">${i+1}</div>`, iconSize:[26,26], iconAnchor:[13,13] });
+    L.marker([s.lat, s.lon], { icon }).addTo(layer).bindTooltip(tr(s.title)).on("click", () => {
+      const el = $("st-" + s.id); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+    });
+  });
+  const food = FOOD[z.id] || [];
+  food.forEach(f => {
+    const icon = L.divIcon({ className:"", html:`<div class="fk">🍴</div>`, iconSize:[26,26], iconAnchor:[13,13] });
+    L.marker([f.lat, f.lon], { icon }).addTo(layer).bindTooltip(f.name);
+  });
+  map.fitBounds(L.latLngBounds(pts.concat(food.map(f => [f.lat, f.lon]))).pad(0.35));
+  setTimeout(() => map.invalidateSize(), 50);
+}
+
+function renderCredits(){
+  $("credtitle").textContent = UI[lang].credits;
+  const seen = new Set();
+  $("credits").innerHTML = Object.values(IMG).filter(i => !seen.has(i.page) && seen.add(i.page))
+    .map(i => `<li>${esc(i.artist)}, ${esc(i.lic)} · <a href="${i.page}" target="_blank" rel="noopener">${esc(decodeURIComponent(i.page.split("File:")[1] || ""))}</a></li>`).join("");
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  $("title").textContent = UI[lang].title;
+  document.title = UI[lang].title;
+  $("f-it").setAttribute("aria-pressed", lang === "it");
+  $("f-es").setAttribute("aria-pressed", lang === "es");
+  renderChips(); renderZone(); renderMap(); renderCredits();
+  if (synth && !pickVoice() && synth.getVoices().length) $("mapmsg").textContent = UI[lang].novoice;
+}
+
+function setLang(l){
+  stopSpeech(); lang = l;
+  try { localStorage.setItem("bcn-lang", l); } catch(e) {}
+  render();
+}
+$("f-it").onclick = () => setLang("it");
+$("f-es").onclick = () => setLang("es");
+window.addEventListener("pagehide", stopSpeech);
+render();
+</script>
+</body>
+</html>
