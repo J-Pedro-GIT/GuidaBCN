@@ -65,6 +65,17 @@ figcaption a{color:inherit}
 .sum li{margin:3px 0}
 .legnote{margin:10px 2px;color:var(--muted);font-size:.92rem}
 .fk.cel{border-color:#2f9e44;color:#2f9e44;font-weight:700;font-size:18px}
+.chk{display:block;margin:8px 0;font-size:.95rem}
+.fk.home{border-color:#1971c2}
+.linkcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;text-decoration:none;color:var(--ink)}
+.linkcard strong{display:block;color:var(--accent)}
+.linkcard span{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+.linkcard.todo{border-style:dashed}
+.mvwrap{margin:8px 0}
+#mv{position:relative;overflow:hidden;aspect-ratio:2/1;max-height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:grab}
+#mv:fullscreen{height:100vh;border-radius:0}
+#mvimg{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+.mvbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .food{margin:18px 0}
 .food h3{margin:0 0 4px;font-size:1.1rem}
 .foodcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
@@ -740,7 +751,7 @@ function dayOrder(d){
 function gmapsPoint(lat, lon){ return "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon; }
 
 function renderDayChips(){
-  const chips = DAYS.map(d => ({ id:d.id, tab:d.tab, color:d.color })).concat([{ id:"food", tab:"Ristoranti", color:"#2f9e44" }]);
+  const chips = DAYS.map(d => ({ id:d.id, tab:d.tab, color:d.color })).concat([{ id:"food", tab:"Ristoranti", color:"#2f9e44" }, { id:"links", tab:"Link utili", color:"#495057" }]);
   $("chips").innerHTML = chips.map(d => `<button class="chip" style="--zc:${d.color}" data-d="${d.id}" aria-pressed="${d.id === dayId}">${esc(d.tab)}</button>`).join("");
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { stopSpeech(); dayId = b.dataset.d; render(); });
 }
@@ -815,21 +826,127 @@ function renderDayMap(){
   $("mapmsg").textContent = "I numeri sono i punti nell'ordine della giornata. Le linee uniscono le fermate in linea retta, non sono il percorso reale. L'aeroporto è fuori dalla vista.";
 }
 
+let showStops = false;
+const HOMES = [
+  { id:"room", label:"Room Casa Gràcia" },
+  { id:"hostal", label:"Hostal Fernando (Amici Gòtic)" },
+  { id:"flat", label:"Passatge d'Alió 12 (Amici Sant Joan)" }
+];
 function renderFood(){
   document.documentElement.style.setProperty("--zc", "#2f9e44");
-  $("zoneinfo").innerHTML = `<h2>Ristoranti e locali</h2><p>L'elenco si completa piano piano. Per ora ci sono i posti che avete nominato nel piano.</p><p class="note">* Indicato come adatto ai celiaci nel tuo piano, non verificato da me. Controlla sempre con il personale del locale prima di ordinare, e verifica indirizzo e orari.</p>`;
+  $("zoneinfo").innerHTML = `<h2>Ristoranti e locali</h2><p>La mappa mostra tutti i locali e le tre case. L'elenco si completa piano piano: per ora ci sono i posti che avete nominato nel piano.</p>` +
+    `<label class="chk"><input type="checkbox" id="showStops" ${showStops ? "checked" : ""}> Mostra anche le tappe del programma</label>` +
+    `<p class="note">* Indicato come adatto ai celiaci nel tuo piano, non verificato da me. Controlla sempre con il personale del locale prima di ordinare, e verifica indirizzo e orari.</p>`;
+  $("showStops").onchange = e => { showStops = e.target.checked; render(); };
   const areas = [...new Set(FOODALL.map(f => f.area))];
   $("stops").innerHTML = areas.map(a => `<h3 class="sec">${esc(a)}</h3>` + FOODALL.filter(f => f.area === a).map(f =>
     `<div class="foodcard"><strong>${esc(f.name)}${f.celiac ? " *" : ""}</strong><br><span class="note">${esc(f.addr)}</span><p>${esc(f.desc)}</p><a class="btn alt" target="_blank" rel="noopener" href="${gmapsPoint(f.lat, f.lon)}">Google Maps</a></div>`).join("")).join("");
 }
 function renderFoodMap(){
   if (!ensureMap()) return;
+  const pts = [];
+  if (showStops) ZONES.forEach(z => z.stops.forEach(s => {
+    L.circleMarker([s.lat, s.lon], { radius:6, color:"#495057", weight:1, fillColor:z.color, fillOpacity:.9 }).addTo(layer).bindTooltip(tr(s.title));
+    pts.push([s.lat, s.lon]);
+  }));
+  HOMES.forEach(h => {
+    const p = PP[h.id];
+    const icon = L.divIcon({ className:"", html:`<div class="fk home">🏠</div>`, iconSize:[26,26], iconAnchor:[13,13] });
+    L.marker([p.lat, p.lon], { icon }).addTo(layer).bindTooltip(h.label);
+    pts.push([p.lat, p.lon]);
+  });
   FOODALL.forEach(f => {
     const icon = L.divIcon({ className:"", html:`<div class="fk${f.celiac ? " cel" : ""}">${f.celiac ? "*" : "🍴"}</div>`, iconSize:[26,26], iconAnchor:[13,13] });
     L.marker([f.lat, f.lon], { icon }).addTo(layer).bindTooltip(f.name + (f.celiac ? " *" : ""));
+    pts.push([f.lat, f.lon]);
   });
-  fitTo(FOODALL.map(f => [f.lat, f.lon]));
-  $("mapmsg").textContent = "La forchetta indica un locale, l'asterisco un locale indicato per celiaci (da verificare).";
+  fitTo(pts);
+  $("mapmsg").textContent = "Forchetta: locale. Asterisco: locale indicato per celiaci (da verificare). Casetta: dove dormite.";
+}
+
+/* ---------- Link utili ---------- */
+const LINKS = [
+  { h:"Metro, treni e aeroporto", items:[
+    {t:"TMB (metro e bus di Barcellona)", u:"https://www.tmb.cat/en/", n:"Sito ufficiale: stato delle linee, avvisi di servizio e tariffe."},
+    {t:"TMB · T-casual", u:"https://www.tmb.cat/en/barcelona-fares-metro-bus/t-casual", n:"Scheda ufficiale: 10 viaggi, da 1 a 6 zone. Non vale per le stazioni Aeroport T1 e T2 della L9 Sud. Verifica sul sito come si acquista e se va caricata su T-mobilitat."},
+    {t:"TMB · T-familiar", u:"https://www.tmb.cat/en/barcelona-fares-metro-bus/t-familiar", n:"Scheda ufficiale: tessera condivisibile da più persone, 8 viaggi. Controlla prezzo e validità."},
+    {t:"Rodalies de Catalunya", u:"https://rodalies.gencat.cat/en/inici/", n:"Orari e avvisi del treno R2 Nord, che collega l'aeroporto con Passeig de Gràcia."},
+    {t:"Aerobús", u:"https://www.aerobusbcn.com/", n:"Sito dell'Aerobús (A1 dal T1, A2 dal T2). Non l'ho potuto aprire da qui, quindi verifica che sia quello ufficiale. Biglietto dedicato, non vale la T-card."},
+    {t:"Aeroporto di Barcellona (Aena)", u:"https://www.aena.es/en/josep-tarradellas-barcelona-el-prat.html", n:"Informazioni ufficiali su terminal, voli e collegamenti."}
+  ]},
+  { h:"Biglietti e prenotazioni ufficiali", items:[
+    {t:"Sagrada Família", u:"https://sagradafamilia.org/en/tickets", n:"Biglietti del sito ufficiale. Prenota in anticipo; controlla orari, torri e regole per i bambini."},
+    {t:"Park Güell", u:"https://parkguell.barcelona/", n:"Sito ufficiale: ingresso con orario. Per lunedì 7 serve il biglietto delle 15:30."},
+    {t:"Casa Batlló", u:"https://www.casabatllo.es/en/", n:"Sito ufficiale. Visita interna sabato 5, oppure martedì 8 come alternativa."},
+    {t:"La Pedrera (Casa Milà)", u:"https://www.lapedrera.com/en", n:"Sito ufficiale. Domenica 6 la vedete solo da fuori."},
+    {t:"Free tour del Barri Gòtic", u:"", n:"Da aggiungere: link della prenotazione e punto di ritrovo."}
+  ]},
+  { h:"Natale e città", items:[
+    {t:"Barcelona Nadal (Comune)", u:"https://www.barcelona.cat/nadal/en", n:"Luci, mercatini e programma di Natale della città."},
+    {t:"Fira de Santa Llúcia", u:"https://www.firadesantallucia.com/", n:"Mercatino davanti alla Cattedrale. Le date del 2026 non sono confermate. Il sito non rispondeva ai miei controlli automatici: verifica."},
+    {t:"Barcelona Turisme", u:"https://thisisbarcelona.com/", n:"Sito turistico ufficiale della città."}
+  ]},
+  { h:"Da aggiungere", items:[
+    {t:"Altri link", u:"", n:"Meteo, farmacie, numeri utili, assicurazione. Scrivimi cosa vuoi tenere qui."}
+  ]}
+];
+
+function initMetroViewer(){
+  const box = $("mv"), img = $("mvimg");
+  if (!box || !img) return;
+  let s = 1, x = 0, y = 0;
+  const pts = new Map();
+  const apply = () => { img.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const clampPos = () => {
+    const w = box.clientWidth, h = box.clientHeight, iw = img.clientWidth * s, ih = img.clientHeight * s;
+    x = iw <= w ? (w - iw) / 2 : Math.min(0, Math.max(w - iw, x));
+    y = ih <= h ? (h - ih) / 2 : Math.min(0, Math.max(h - ih, y));
+  };
+  const zoomAt = (cx, cy, f) => {
+    const r = box.getBoundingClientRect();
+    const px = cx - r.left, py = cy - r.top;
+    const ns = Math.min(8, Math.max(1, s * f));
+    x = px - (px - x) * (ns / s); y = py - (py - y) * (ns / s); s = ns;
+    clampPos(); apply();
+  };
+  const reset = () => { s = 1; x = 0; y = 0; clampPos(); apply(); };
+  box.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.25 : 0.8); }, { passive:false });
+  box.addEventListener("pointerdown", e => { box.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x:e.clientX, y:e.clientY }); });
+  box.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId);
+    if (pts.size === 1){
+      x += e.clientX - prev.x; y += e.clientY - prev.y; clampPos(); apply();
+    } else if (pts.size === 2){
+      const other = [...pts.entries()].find(([id]) => id !== e.pointerId)[1];
+      const d0 = Math.hypot(prev.x - other.x, prev.y - other.y);
+      const d1 = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+      if (d0 > 0) zoomAt((e.clientX + other.x) / 2, (e.clientY + other.y) / 2, d1 / d0);
+    }
+    pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  });
+  const up = e => pts.delete(e.pointerId);
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("dblclick", e => zoomAt(e.clientX, e.clientY, 2));
+  $("mv-in").onclick = () => { const r = box.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.5); };
+  $("mv-out").onclick = () => { const r = box.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.5); };
+  $("mv-reset").onclick = reset;
+  $("mv-full").onclick = () => { try { (box.requestFullscreen || box.webkitRequestFullscreen).call(box); } catch (e) { window.open("img/metro.png", "_blank"); } };
+  img.addEventListener("load", reset);
+  reset();
+}
+
+function renderLinks(){
+  document.documentElement.style.setProperty("--zc", "#495057");
+  $("zoneinfo").innerHTML = `<h2>Link utili</h2><p>Siti ufficiali, biglietti e mappe. La pagina si completa piano piano.</p><p class="note">Rivenditori come Tiqets o Headout non sono i siti ufficiali: i prezzi e le condizioni possono essere diversi. Controlla sempre prezzi, orari e regole direttamente sul sito dell'attrazione.</p>`;
+  const metro = `<h3 class="sec">Mappa della metro</h3>
+    <div class="mvwrap"><div id="mv" aria-label="Mappa della metro di Barcellona"><img id="mvimg" src="img/metro.png" alt="Mappa della rete di metro, Rodalies, FGC e tram di Barcellona" draggable="false"></div>
+    <div class="mvbtns"><button class="btn alt" id="mv-in" type="button">＋</button><button class="btn alt" id="mv-out" type="button">－</button><button class="btn alt" id="mv-reset" type="button">Intera</button><button class="btn alt" id="mv-full" type="button">Schermo intero</button></div></div>
+    <p class="note">Trascina per spostarti, pizzica o usa la rotella per ingrandire, doppio tocco per zoomare. Mappa non ufficiale di ItsAstrid, <a href="https://commons.wikimedia.org/wiki/File:Mapa_metro_Barcelona_actual.svg" target="_blank" rel="noopener">CC BY-SA 4.0</a>, basata sul disegno di Jug Cerović e Martí Ruiz per ATM Barcelona, con metro, Rodalies, FGC e tram. Per la rete ufficiale e gli avvisi di servizio guarda il sito TMB.</p>`;
+  $("stops").innerHTML = metro + LINKS.map(g => `<h3 class="sec">${esc(g.h)}</h3>` + g.items.map(i => i.u
+    ? `<a class="linkcard" href="${i.u}" target="_blank" rel="noopener"><strong>${esc(i.t)}</strong><span>${esc(i.n)}</span></a>`
+    : `<div class="linkcard todo"><strong>${esc(i.t)}</strong><span>${esc(i.n)}</span></div>`).join("")).join("");
+  initMetroViewer();
 }
 
 function render(){
@@ -839,7 +956,10 @@ function render(){
   $("f-it").setAttribute("aria-pressed", lang === "it");
   $("f-es").setAttribute("aria-pressed", lang === "es");
   renderDayChips();
-  if (dayId === "food"){ renderFood(); renderFoodMap(); } else { renderDay(); renderDayMap(); }
+  $("map").style.height = dayId === "food" ? "min(70vh, 520px)" : "";
+  if (dayId === "links"){ renderLinks(); $("map").style.display = "none"; $("mapmsg").textContent = ""; }
+  else if (dayId === "food"){ renderFood(); renderFoodMap(); }
+  else { renderDay(); renderDayMap(); }
   renderCredits();
   if (synth && !pickVoice() && synth.getVoices().length) $("mapmsg").textContent = UI[lang].novoice;
 }
