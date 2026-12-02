@@ -65,6 +65,7 @@ figcaption a{color:inherit}
 .sum li{margin:3px 0}
 .legnote{margin:10px 2px;color:var(--muted);font-size:.92rem}
 .fk.cel{border-color:#2f9e44;color:#2f9e44;font-weight:700;font-size:18px}
+.gf{color:#2b8a3e;margin:4px 0;font-size:.92rem}
 .chk{display:block;margin:8px 0;font-size:.95rem}
 .fk.home{border-color:#1971c2}
 .linkcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;text-decoration:none;color:var(--ink)}
@@ -706,31 +707,98 @@ const DAYS = [
 
 /* ---------- Ristoranti (si aggiungono piano piano). * = indicato per celiaci, da verificare ---------- */
 const FOODALL = [
-  {area:"Gràcia", name:"La Cervesera Artesana", addr:"Carrer de Sant Agustí 14", lat:41.39913, lon:2.15795, celiac:false,
-   desc:"Brewpub storico, ampio e informale, con birre proprie e tapas. A cinque minuti a piedi da Room Casa Gràcia."},
-  {area:"Gràcia", name:"La Rovira", addr:"Carrer de Rabassa 23", lat:41.40556, lon:2.16049, celiac:false,
-   desc:"Bar di quartiere con birre artigianali a prezzi onesti, tapas e qualche tavolino fuori."},
-  {area:"Gràcia", name:"Sol Soler", addr:"Plaça del Sol (indirizzo da aggiungere)", lat:41.40162, lon:2.15671, celiac:true,
-   desc:"Nella piazza più vivace di Gràcia, con tavolini fuori. Dal tuo testo: opzioni senza glutine."},
-  {area:"Gràcia", name:"Messié Sin Gluten", addr:"Vicino a Plaça de la Virreina (indirizzo da aggiungere)", lat:41.40480, lon:2.15750, celiac:true,
-   desc:"Indicato come 100% senza glutine. Posizione sulla mappa approssimativa."},
-  {area:"Barri Gòtic", name:"Mercat de la Boqueria", addr:"La Rambla 91", lat:41.38174, lon:2.17159, celiac:false,
-   desc:"Spuntini veloci, frutta e tapas. La domenica molti banchi sono chiusi."},
-  {area:"Barri Gòtic", name:"Plaça Reial", addr:"Plaça Reial", lat:41.38010, lon:2.17526, celiac:false,
-   desc:"Piazza porticata e pedonale, vicina all'Hostal Fernando, con ristoranti e tapas e spazio per i bambini."},
-  {area:"Barri Gòtic", name:"Conesa Entrepans", addr:"Indirizzo da verificare (nel tuo piano: zona Plaça Reial)", lat:41.38030, lon:2.17560, celiac:true,
-   desc:"Panini caldi, con opzioni senza glutine secondo il tuo testo. Posizione approssimativa."},
-  {area:"El Born", name:"Cal Pep", addr:"Plaça de les Olles 8", lat:41.38380, lon:2.18280, celiac:false,
+  // --- Plaça de la Virreina ---
+  {area:"Plaça de la Virreina · lunedì sera, dopo Park Güell", name:"Messié Sin Gluten", addr:"Carrer de Siracusa 15", lat:41.40099, lon:2.15960, celiac:true, near:"virreina",
+   gf:"Indicato come 100% senza glutine: pizze sottili, pasta e birre artigianali. Da verificare con il locale.",
+   desc:"Prenotare in anticipo."},
+  {area:"Plaça de la Virreina · lunedì sera, dopo Park Güell", name:"Gasterea", addr:"Carrer de Verdi 39", lat:41.40395, lon:2.15649, celiac:true, near:"virreina",
+   gf:"Indicato come attento ai celiaci: carta specifica, pane dedicato, tapas adattabili. Da verificare con il locale.",
+   desc:"Tapas baschi e spagnoli: pintxos, tapas calde e fredde, piatti da condividere. Ambiente informale, adatto ai bambini."},
+  {area:"Plaça de la Virreina · lunedì sera, dopo Park Güell", name:"La Pubilla", addr:"Plaça de la Llibertat 23", lat:41.39957, lon:2.15368, celiac:true, near:"virreina",
+   gf:"Indicato come molto preparato: gran parte del menù è naturalmente senza glutine. Da verificare con il locale.",
+   desc:"Cucina catalana tradizionale: carni, pesce, verdure di stagione. Per una vera cena seduti con calma, meglio prenotare."},
+  {area:"Plaça de la Virreina · lunedì sera, dopo Park Güell", name:"Chivuo's", addr:"Carrer del Torrent de l'Olla 175", lat:41.40497, lon:2.15395, celiac:true, near:"virreina",
+   gf:"Indicato con panini senza glutine e friggitrice separata. Da verificare con il locale.",
+   desc:"Street food spagnolo e internazionale: pulled pork, patatine, bocadillos. Per una cena informale e veloce."},
+  {area:"Plaça de la Virreina · lunedì sera, dopo Park Güell", name:"La Rovira", addr:"Carrer de Rabassa 23", lat:41.40750, lon:2.15809, celiac:true, near:"virreina",
+   gf:"Opzioni naturalmente senza glutine, chiedendo il pane a parte. Da verificare con il locale.",
+   desc:"Vermuteria e tapas catalane: conserve, formaggi, salumi iberici, tortilla, piatti del giorno. Birre artigianali a prezzi onesti."},
+  {area:"Plaça de la Virreina · lunedì sera, dopo Park Güell", name:"La Virreina Bar", addr:"Plaça de la Virreina 1", lat:41.40495, lon:2.15723, celiac:false, near:"virreina",
+   desc:"Tavolini all'aperto davanti alla chiesetta, nella piazza pedonale alberata. Ideale per aperitivo, cava o vermut con patatine, olive e tapas semplici."},
+
+  // --- Plaça de la Vila de Gràcia ---
+  {area:"Plaça de la Vila de Gràcia · domenica sera (opzione raccolta)", name:"La Cervesera Artesana", addr:"Carrer de Sant Agustí 14", lat:41.39815, lon:2.16086, celiac:true, near:"room",
+   gf:"Indicata una selezione di birre senza glutine e tapas adattabili. Da verificare con il locale.",
+   desc:"Birrificio artigianale storico, ampio e informale, con birre proprie e tapas."},
+  {area:"Plaça de la Vila de Gràcia · domenica sera (opzione raccolta)", name:"Bar della piazza (torre dell'orologio)", addr:"Plaça de la Vila de Gràcia", lat:41.40022, lon:2.15758, celiac:false,
+   desc:"Piazza chiusa al traffico con la torre dell'orologio, sicura per i bambini. I bar con dehors offrono tapas classiche: tortilla, jamón, formaggi, pimientos. Verifica se le patatine usano una friggitrice dedicata."},
+
+  // --- Plaça del Sol ---
+  {area:"Plaça del Sol · domenica sera (opzione vivace)", name:"Sol Soler", addr:"Plaça del Sol 21", lat:41.40158, lon:2.15634, celiac:true, near:"gracia_sol",
+   gf:"Indicata una buona gestione, con molte opzioni sicure: tortilla, verdure, carne, patatas bravas. Da verificare con il locale.",
+   desc:"Tapas catalane casalinghe, con tavolini direttamente sulla piazza."},
+  {area:"Plaça del Sol · domenica sera (opzione vivace)", name:"Café del Sol", addr:"Plaça del Sol 16", lat:41.40177, lon:2.15651, celiac:false, near:"gracia_sol",
+   desc:"Storico punto di ritrovo con ampia terrazza: un calice di cava o una bibita con stuzzichini semplici, mentre i bambini giocano nella piazza."},
+
+  // --- Plaça Reial e Barri Gòtic ---
+  {area:"Plaça Reial e Barri Gòtic · sabato sera (Amici Gòtic) o martedì", name:"Les Quinze Nits", addr:"Plaça Reial 6", lat:41.38018, lon:2.17520, celiac:true, near:"reial",
+   gf:"Paella e piatti di riso naturalmente senza glutine, da segnalare al cameriere. Da verificare con il locale.",
+   desc:"Uno dei locali più noti della piazza porticata, con tavoli ampi per gruppi e famiglie."},
+  {area:"Plaça Reial e Barri Gòtic · sabato sera (Amici Gòtic) o martedì", name:"Ocaña", addr:"Plaça Reial 13-15", lat:41.37967, lon:2.17556, celiac:true, near:"reial",
+   gf:"Indicate diverse opzioni adattabili senza glutine. Da verificare con il locale.",
+   desc:"Terrazza scenografica sotto i portici, cucina catalana rivisitata."},
+  {area:"Plaça Reial e Barri Gòtic · sabato sera (Amici Gòtic) o martedì", name:"Conesa Entrepans", addr:"Carrer de la Llibreteria 1", lat:41.38303, lon:2.17711, celiac:true, near:"reial",
+   gf:"Indicato con panini alla piastra e pane senza glutine dedicato. Da verificare con il locale.",
+   desc:"Panini caldi, dietro Plaça de Sant Jaume, vicino alla Cattedrale."},
+
+  // --- El Born e Barceloneta: cava ---
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"Can Paixano (La Xampanyeria)", addr:"Carrer de la Reina Cristina 7", lat:41.38181, lon:2.18339, celiac:false,
+   desc:"Cava a prezzi bassissimi e panini caldi. Da verificare i giorni di chiusura: potrebbe essere chiuso domenica 6 e martedì 8.",
+   when:"Il tuo piano lo vedeva lunedì."},
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"El Xampanyet", addr:"Carrer de Montcada 22", lat:41.38451, lon:2.18167, celiac:true, near:"smm",
+   gf:"Tapas indicate come naturalmente senza glutine: boquerones, acciughe, formaggi, jamón, tortilla. Da verificare con il locale.",
+   desc:"Istituzione storica del cava dagli anni Venti, con ceramiche blu alle pareti e qualche tavolino oltre al bancone. Non prenota: meglio arrivare presto.",
+   when:"Indicato come chiuso il lunedì: non va bene per il pranzo di lunedì 7."},
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"La Vinya del Senyor", addr:"Plaça de Santa Maria 5", lat:41.38325, lon:2.18187, celiac:false, near:"smm",
+   desc:"Enoteca storica con dehors sulla piazza pedonale, davanti a Santa Maria del Mar: più comoda con i bambini. Cava e vini catalani al calice, taglieri di salumi, formaggi e conserve di pesce."},
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"Bodega La Peninsular", addr:"Carrer del Mar 29", lat:41.38024, lon:2.18780, celiac:false,
+   desc:"Bodega verace con botti di legno e prezzi onesti, a pochi passi dalla spiaggia della Barceloneta. Cava fresco, vermut e tapas di mare.",
+   when:"Pensata per martedì mattina."},
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"Bormuth", addr:"Plaça Comercial 1", lat:41.38587, lon:2.18264, celiac:true, near:"smm",
+   gf:"Indicato con personale attento a celiachia e allergie. Da verificare con il locale.",
+   desc:"Davanti all'ex mercato del Born, con tavoli comodi per gruppi e tapas espresse.",
+   when:"Pensato per il pranzo di lunedì."},
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"Cal Pep", addr:"Plaça de les Olles 8", lat:41.38380, lon:2.18280, celiac:false,
    desc:"Bar di tapas nel Born. Conviene prenotare o arrivare presto."},
-  {area:"El Born", name:"Can Paixano (La Xampanyeria)", addr:"Carrer de la Reina Cristina 7", lat:41.38181, lon:2.18339, celiac:false,
-   desc:"Cava a prezzi bassissimi e panini caldi. Da verificare i giorni di chiusura: potrebbe essere chiuso domenica 6 e martedì 8."},
-  {area:"El Born", name:"Passeig del Born", addr:"Passeig del Born", lat:41.38502, lon:2.18285, celiac:true,
-   desc:"Viale pedonale con locali e tavolini all'aperto per tapas e birre. Dal tuo testo: tapas naturalmente senza glutine."},
-  {area:"Sant Joan e Sagrada Família", name:"Passeig de Sant Joan", addr:"Tra Còrsega e Diagonal", lat:41.40055, lon:2.16745, celiac:false,
-   desc:"Marciapiedi larghissimi, parchi giochi al centro del viale e molti bar con tavolini fuori."},
-  {area:"Passeig de Gràcia", name:"Noumades", addr:"Carrer de Casp 55", lat:41.39191, lon:2.17315, celiac:false,
-   desc:"14 spine di birre artigianali catalane, vini naturali, tapas e ambiente informale."}
+  {area:"El Born e Barceloneta · cava (alternative a Can Paixano)", name:"Passeig del Born", addr:"Passeig del Born", lat:41.38502, lon:2.18285, celiac:true,
+   gf:"Dal tuo testo: tapas naturalmente senza glutine, da verificare.",
+   desc:"Viale pedonale con locali e tavolini all'aperto per tapas e birre."},
+
+  // --- Eixample e centro ---
+  {area:"Eixample e centro", name:"Goiko Gluten Free", addr:"Carrer de Còrsega 336 (posizione sulla mappa approssimativa)", lat:41.39500, lon:2.15900, celiac:true, near:"room",
+   gf:"Indicato come 100% senza glutine: hamburger gourmet e patatine. Da verificare con il locale.",
+   desc:"Vicino a Room Casa Gràcia e alla metro Diagonal."},
+  {area:"Eixample e centro", name:"Noumades", addr:"Carrer de Casp 55", lat:41.39292, lon:2.17523, celiac:false,
+   desc:"Birre artigianali catalane, vini naturali, tapas e ambiente informale.",
+   when:"Attenzione: tu hai scritto Carrer de la Diputació 241, mentre la mappa lo mette in Carrer de Casp 55. Da verificare."},
+  {area:"Eixample e centro", name:"Mercat de la Boqueria", addr:"La Rambla 91", lat:41.38174, lon:2.17159, celiac:false,
+   desc:"Coni di jamón e formaggio, frutta fresca e pesce alla piastra nei banchi interni. Chiuso la domenica.",
+   when:"Pensato per martedì."},
+  {area:"Eixample e centro", name:"Passeig de Sant Joan", addr:"Tra Còrsega e Diagonal", lat:41.40055, lon:2.16745, celiac:false,
+   desc:"Marciapiedi larghissimi, parchi giochi al centro del viale e molti bar con tavolini fuori."}
 ];
+function walkMinLL(la1, lo1, la2, lo2){
+  const R = 6371000, r = Math.PI/180, dLat = (la2-la1)*r, dLon = (lo2-lo1)*r;
+  const h = Math.sin(dLat/2)**2 + Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLon/2)**2;
+  return Math.max(1, Math.round(2*R*Math.asin(Math.sqrt(h)) * 1.2 / 80));
+}
+function foodExtra(f){
+  let h = "";
+  if (f.gf) h += `<p class="gf">* ${esc(f.gf)}</p>`;
+  if (f.when) h += `<p class="note">${esc(f.when)}</p>`;
+  if (f.near && PP[f.near]) h += `<p class="note">Circa ${walkMinLL(f.lat, f.lon, PP[f.near].lat, PP[f.near].lon)} min a piedi da ${esc(PP[f.near].n)} (stima).</p>`;
+  return h;
+}
 
 function walkMin(a,b){
   const p = PP[a], q = PP[b], R = 6371000, r = Math.PI/180;
@@ -836,11 +904,11 @@ function renderFood(){
   document.documentElement.style.setProperty("--zc", "#2f9e44");
   $("zoneinfo").innerHTML = `<h2>Ristoranti e locali</h2><p>La mappa mostra tutti i locali e le tre case. L'elenco si completa piano piano: per ora ci sono i posti che avete nominato nel piano.</p>` +
     `<label class="chk"><input type="checkbox" id="showStops" ${showStops ? "checked" : ""}> Mostra anche le tappe del programma</label>` +
-    `<p class="note">* Indicato come adatto ai celiaci nel tuo piano, non verificato da me. Controlla sempre con il personale del locale prima di ordinare, e verifica indirizzo e orari.</p>`;
+    `<p class="note">* Indicato come adatto ai celiaci da una ricerca fatta da voi: non l'ho verificato. Controlla sempre con il personale del locale prima di ordinare, e verifica indirizzo, orari e giorni di chiusura.</p>`;
   $("showStops").onchange = e => { showStops = e.target.checked; render(); };
   const areas = [...new Set(FOODALL.map(f => f.area))];
   $("stops").innerHTML = areas.map(a => `<h3 class="sec">${esc(a)}</h3>` + FOODALL.filter(f => f.area === a).map(f =>
-    `<div class="foodcard"><strong>${esc(f.name)}${f.celiac ? " *" : ""}</strong><br><span class="note">${esc(f.addr)}</span><p>${esc(f.desc)}</p><a class="btn alt" target="_blank" rel="noopener" href="${gmapsPoint(f.lat, f.lon)}">Google Maps</a></div>`).join("")).join("");
+    `<div class="foodcard"><strong>${esc(f.name)}${f.celiac ? " *" : ""}</strong><br><span class="note">${esc(f.addr)}</span><p>${esc(f.desc)}</p>${foodExtra(f)}<a class="btn alt" target="_blank" rel="noopener" href="${gmapsPoint(f.lat, f.lon)}">Google Maps</a></div>`).join("")).join("");
 }
 function renderFoodMap(){
   if (!ensureMap()) return;
