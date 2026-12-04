@@ -77,6 +77,59 @@ figcaption a{color:inherit}
 #mv:fullscreen{height:100vh;border-radius:0}
 #mvimg{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 .mvbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+:root{--gn:#e03131;--gs:#f2b705;--gg:#1c7ed6;--gnt:#ffffff;--gst:#2e2600;--ggt:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gn:#ff6b6b;--gs:#ffd43b;--gg:#4dabf7;--gnt:#2b0b0b;--ggt:#06233f}}
+:root[data-theme="dark"]{--gn:#ff6b6b;--gs:#ffd43b;--gg:#4dabf7;--gnt:#2b0b0b;--ggt:#06233f}
+#chips{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -16px 8px;padding:8px 16px;border-bottom:1px solid var(--line)}
+#map{scroll-margin-top:64px}
+.gc{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;margin-right:4px;font-weight:500;line-height:1.5}
+.gc-n{background:var(--gn);color:var(--gnt)}.gc-s{background:var(--gs);color:var(--gst)}.gc-g{background:var(--gg);color:var(--ggt)}
+.gc-all{background:linear-gradient(to right,var(--gn) 0 33.4%,var(--gs) 33.4% 66.7%,var(--gg) 66.7%);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
+.legendg{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.stops{margin-top:8px}
+.stop{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;scroll-margin-top:70px}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:12px;background:var(--rail)}
+.stop.last .rail::before{bottom:auto;height:30px}
+.dot{position:absolute;left:0;top:16px;width:18px;height:18px;border-radius:50%;background:var(--rail);border:3px solid var(--bg);box-sizing:content-box}
+.sw{min-width:0}
+.secl{margin:14px 0 6px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.stop:not(.open) .scard{background:color-mix(in srgb,var(--card) 62%,transparent)}
+.stop.open .scard{border-color:var(--accent)}
+.shead{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.snum{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--rail);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7)}
+.stxt{flex:1;min-width:0;display:block}
+.stxt strong{display:block;line-height:1.3}
+.gline{display:block;margin:2px 0}
+.ssub{display:block;font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
+.stop.open .ssub{display:none}
+.sopen{flex:0 0 auto;display:flex;align-items:center;gap:2px;font-size:.8rem;color:var(--accent);font-weight:500}
+.stop.open .sopen span{display:none}
+.stop.open .sopen .ic{transform:rotate(180deg)}
+.sbody{display:none;padding:0 12px 12px}
+.stop.open .sbody{display:block}
+.ic{width:18px;height:18px;fill:currentColor;vertical-align:-4px}
+.tr{display:flex;gap:10px;margin:8px 0;padding:8px 10px 8px 8px;background:var(--bg);border-radius:10px}
+.trline{flex:0 0 7px;border-radius:4px;background:var(--gcol)}
+.trbody{min-width:0;flex:1}
+.trtop{margin-bottom:2px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;padding:1px 8px 1px 6px;border-radius:99px;background:var(--line);color:var(--ink);margin-right:4px}
+.pill .ic{width:14px;height:14px}
+.trpath{font-weight:500;font-size:.92rem}
+.dotext{margin:8px 0}
+.seg{display:flex;background:var(--line);border-radius:99px;padding:3px;margin:10px 0 6px}
+.seg button{flex:1;border:0;background:none;border-radius:99px;padding:6px 8px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:500}
+.stext{margin:6px 0}
+.prow{display:flex;align-items:center;gap:12px;margin-top:8px}
+.player .play{flex:0 0 auto;width:46px;height:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:0;cursor:pointer}
+.player .play[data-on="1"]{background:#c92a2a}
+.player .play .ic{width:24px;height:24px;vertical-align:0}
+.prog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--accent)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:10px 16px;background:var(--accent);color:#fff;font:inherit;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.fab[hidden]{display:none}
 .food{margin:18px 0}
 .food h3{margin:0 0 4px;font-size:1.1rem}
 .foodcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
@@ -108,6 +161,7 @@ figcaption a{color:inherit}
   <div class="credits"><strong id="credtitle"></strong><ul id="credits"></ul></div>
 </div>
 
+<button id="mapfab" class="fab" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>Mappa</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
@@ -381,7 +435,7 @@ let audioEl = null;
 function stopSpeech(){
   if (audioEl){ const a = audioEl; audioEl = null; a.pause(); }
   if (synth) synth.cancel();
-  if (currentBtn){ currentBtn.dataset.on = "0"; currentBtn.textContent = UI[lang].play; currentBtn = null; }
+  if (currentBtn){ setPlay(currentBtn, false); currentBtn = null; }
 }
 function pickVoice(){
   if (!synth) return null;
@@ -397,7 +451,7 @@ function speak(text, btn){
   const chunks = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
   const voice = pickVoice();
   currentBtn = btn;
-  btn.dataset.on = "1"; btn.textContent = UI[lang].stop;
+  setPlay(btn, true);
   chunks.forEach((c, i) => {
     const u = new SpeechSynthesisUtterance(c.trim());
     u.lang = lang === "it" ? "it-IT" : "es-ES";
@@ -413,9 +467,10 @@ function playTrack(id, type, text, btn){
   const wasThis = currentBtn === btn;
   stopSpeech();
   if (wasThis) return;
-  currentBtn = btn; btn.dataset.on = "1"; btn.textContent = UI[lang].stop;
+  currentBtn = btn; setPlay(btn, true);
   const a = new Audio("audio/" + id + "_" + type + "_" + lang + ".mp3");
   audioEl = a;
+  a.ontimeupdate = () => { const p = btn.closest(".player"); if (p && a.duration) p.querySelector(".prog span").style.width = (100 * a.currentTime / a.duration) + "%"; };
   const fallback = () => {
     if (audioEl !== a) return;
     audioEl = null; currentBtn = null;
@@ -562,10 +617,6 @@ const DAYS = [
     mt("pgst","liceu","Metro L3 direzione Zona Universitària, 2 fermate, fino a Liceu."),
     wk("liceu","hostal","Carrer de Ferran parte dalla Rambla, vicino al Liceu. Il numero 31 è l'hostal.")
   ]},
-  {h:"Alternativa con l'Aerobús (biglietto dedicato, non vale la T-card)", legs:[
-    bs("apt","cat","Aerobús A1 (dal T1) o A2 (dal T2) fino a Plaça de Catalunya, circa 35 minuti."),
-    wk("cat","hostal","Giù per La Rambla, poi in Carrer de Ferran.")
-  ]},
   {h:"Pomeriggio · Casa Batlló e il Barri Gòtic", legs:[
     wk("hostal","liceu","Dall'hostal alla metro Liceu."),
     mt("liceu","pgst","Metro L3 direzione Trinitat Nova, 2 fermate, fino a Passeig de Gràcia."),
@@ -595,7 +646,7 @@ const DAYS = [
   {h:"Primo pomeriggio · arrivo di voi e degli Amici Sant Joan (atterraggio alle 13:35)", legs:[
     at("apt","Atterraggio a El Prat (T2) alle 13:35, voi e gli Amici Sant Joan insieme. Stazione Aeroport vicina."),
     tn("apt","pgst","Treno R2 Nord fino a Passeig de Gràcia, circa 26 minuti. Accettato dalla T-card."),
-    nt("A Passeig de Gràcia vi dividete: voi andate a Room Casa Gràcia, gli Amici Sant Joan a casa loro."),
+    at("pgst","Qui vi dividete: voi andate a Room Casa Gràcia, gli Amici Sant Joan a casa loro."),
     wk("pgst","room","Voi: fino a Room Casa Gràcia. In alternativa: metro L3 fino a Diagonal, 1 fermata."),
     at("room","Voi: depositare gli zaini."),
     mt("pgst","verd","Amici Sant Joan: metro L4 direzione Trinitat Nova, 2 fermate (Girona e Verdaguer), fino a Verdaguer."),
@@ -691,16 +742,11 @@ const DAYS = [
   ]}
 ]},
 { id:"mer", tab:"Mer 9", color:"#c2255c", title:"Mercoledì 9 · partenza",
-  sum:["Check-out da Room Casa Gràcia e trasferimento in aeroporto, in treno o con l'Aerobús."],
+  sum:["Check-out da Room Casa Gràcia e trasferimento in aeroporto in treno, con la T-card."],
   secs:[
-  {h:"Opzione treno (con la T-card)", legs:[
+  {h:"Verso l'aeroporto", legs:[
     wk("room","pgst","Da Room Casa Gràcia alla stazione Passeig de Gràcia. In alternativa: metro L3 fino a Passeig de Gràcia."),
     tn("pgst","apt","Treno R2 Nord diretto al T2.")
-  ]},
-  {h:"Opzione Aerobús (biglietto dedicato)", legs:[
-    wk("room","diag","Alla metro Diagonal."),
-    mt("diag","cat","Metro L3 direzione Zona Universitària, 2 fermate, fino a Catalunya."),
-    bs("cat","apt","Aerobús A1 (T1) o A2 (T2) da Plaça de Catalunya.")
   ]}
 ]}
 ];
@@ -824,40 +870,178 @@ function renderDayChips(){
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { stopSpeech(); dayId = b.dataset.d; render(); });
 }
 
-function storyCard(id, color, num){
+/* ---------- Interfaccia a linea della metro: tappe collassabili, colori per gruppo ---------- */
+const GROUPS = { n:{label:"Noi", v:"--gn"}, s:{label:"Sant Joan", v:"--gs"}, g:{label:"Gòtic", v:"--gg"} };
+const SECG = {
+  "Dall'aeroporto all'hostal":"g",
+  "Pomeriggio · Casa Batlló e il Barri Gòtic":"g",
+  "Mattina · solo Amici Gòtic":"g",
+  "Primo pomeriggio · arrivo di voi e degli Amici Sant Joan (atterraggio alle 13:35)":"ns",
+  "Tardo pomeriggio · tutti insieme":"nsg"
+};
+const ICONS = {
+  walk:"M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7",
+  metro:"M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zM11 10H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
+  bus:"M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z",
+  pin:"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+  chev:"M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z",
+  play:"M8 5v14l11-7z",
+  stop:"M6 6h12v12H6z",
+  map:"M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"
+};
+ICONS.train = ICONS.metro;
+const ic = (name, cls) => `<svg class="ic ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+const MODELBL = { walk:"A piedi", metro:"Metro", train:"Treno", bus:"Bus" };
+
+function normG(s){ return ["n","s","g"].filter(k => (s || "").includes(k)).join(""); }
+function railBg(g){
+  g = normG(g) || "nsg";
+  const cols = [...g].map(k => `var(${GROUPS[k].v})`);
+  if (cols.length === 1) return cols[0];
+  const st = 100 / cols.length;
+  return "linear-gradient(to right," + cols.map((c, i) => `${c} ${i * st}% ${(i + 1) * st}%`).join(",") + ")";
+}
+function gchips(g){
+  g = normG(g) || "nsg";
+  if (g.length === 3) return `<span class="gc gc-all">Tutti</span>`;
+  return [...g].map(k => `<span class="gc gc-${k}">${GROUPS[k].label}</span>`).join("");
+}
+function gcol(k){ return getComputedStyle(document.documentElement).getPropertyValue(GROUPS[k].v).trim() || "#495057"; }
+function lineColor(g){ g = normG(g); return g.length === 1 ? gcol(g) : "#495057"; }
+
+const PFX = { "Voi":"n", "Amici Sant Joan":"s", "Amici Gòtic":"g" };
+function legGroup(d, sec, l){
+  const m = /^(Voi|Amici Sant Joan|Amici Gòtic):\s*/.exec(l.t || "");
+  if (m) return PFX[m[1]];
+  return SECG[sec.h] || ((d.id === "mar" || d.id === "mer") ? "n" : "nsg");
+}
+const stripPfx = t => (t || "").replace(/^(Voi|Amici Sant Joan|Amici Gòtic):\s*/, "");
+
+function buildStops(d){
+  const stops = [];
+  d.secs.forEach(sec => {
+    let pend = [], notes = [], first = true;
+    const sg = SECG[sec.h] || ((d.id === "mar" || d.id === "mer") ? "n" : "nsg");
+    const uni = list => normG(list.map(t => t.g).join("")) || sg;
+    const add = (place, kind, g, text) => {
+      stops.push({ sec, secStart:first, place, kind, text, transfers:pend, notes, g, n:stops.length + 1 });
+      first = false; pend = []; notes = [];
+    };
+    sec.legs.forEach(l => {
+      if (l.k === "note"){ notes.push(l.t); return; }
+      if (l.k === "story"){ add(l.a, "story", sg, null); return; }
+      if (l.k === "do"){ add(l.a, "do", legGroup(d, sec, l), stripPfx(l.t)); return; }
+      pend.push({ k:l.k, a:l.a, b:l.b, t:stripPfx(l.t), g:legGroup(d, sec, l) });
+    });
+    if (pend.length){ const last = pend[pend.length - 1]; add(last.b, "arrivo", uni(pend), null); }
+  });
+  return stops;
+}
+
+function shortLeg(l){
+  if (l.k === "walk") return "A piedi, circa " + walkMin(l.a, l.b) + " min";
+  const t = (l.t || "").split(".")[0];
+  return t.length > 54 ? t.slice(0, 52) + "…" : t;
+}
+function stopTitle(s){ return s.kind === "story" ? tr(STORY[s.place].title) : PP[s.place].n; }
+function stopPreview(s){
+  if (s.transfers.length){
+    const parts = s.transfers.slice(0, 2).map(shortLeg).join(" · ");
+    return parts + (s.transfers.length > 2 ? " …" : "");
+  }
+  if (s.kind === "story") return "Foto, racconto e audio";
+  return (s.text || "").slice(0, 70);
+}
+function transferHtml(t){
+  const m = MODELBL[t.k];
+  let meta = "";
+  if (t.k === "walk") meta = `circa ${walkMin(t.a, t.b)} min a piedi, stima con i bambini · <a href="${dirUrl(t.a, t.b, "walking")}" target="_blank" rel="noopener">Indicazioni</a>`;
+  else meta = `<a href="${dirUrl(t.a, t.b, "transit")}" target="_blank" rel="noopener">Indicazioni in Google Maps</a>`;
+  return `<div class="tr" style="--gcol:${railBg(t.g)}"><span class="trline"></span><div class="trbody">
+    <div class="trtop"><span class="pill">${ic(t.k)} ${m}</span> ${gchips(t.g)}</div>
+    <div class="trpath">${esc(PP[t.a].n)} → ${esc(PP[t.b].n)}</div>
+    <div>${esc(t.t || "")}</div><div class="meta">${meta}</div></div></div>`;
+}
+function playerHtml(id){
   const s = STORY[id];
   const im = s.img ? IMG[s.img] : null;
   const fig = im ? `<figure><img src="${im.src}" alt="${esc(tr(s.title))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>Foto: ${esc(im.artist)}, ${esc(im.lic)} · <a href="${im.page}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : "";
-  return `<article class="card" style="--zc:${color}">
-    <h3><span class="num">${num}</span>${esc(tr(s.title))}</h3>${fig}
-    <div class="block kids"><h4>${esc(UI[lang].kids)} <button class="play" data-t="kids" data-s="${s.id}">${esc(UI[lang].play)}</button></h4><p>${esc(tr(s.kids))}</p></div>
-    <div class="block"><h4>${esc(UI[lang].adults)} <button class="play" data-t="adults" data-s="${s.id}">${esc(UI[lang].play)}</button></h4><p>${esc(tr(s.adults))}</p></div>
-  </article>`;
+  return `${fig}<div class="player" data-s="${id}">
+    <div class="seg"><button type="button" data-t="kids" aria-pressed="true">${esc(UI[lang].kids)}</button><button type="button" data-t="adults" aria-pressed="false">${esc(UI[lang].adults)}</button></div>
+    <p class="stext">${esc(tr(s.kids))}</p>
+    <div class="prow"><button type="button" class="play" data-s="${id}" data-t="kids" aria-label="${esc(UI[lang].play)}">${ic("play")}</button><div class="prog"><span></span></div></div></div>`;
 }
+function setPlay(btn, on){
+  btn.dataset.on = on ? "1" : "0";
+  btn.innerHTML = ic(on ? "stop" : "play");
+  btn.setAttribute("aria-label", on ? UI[lang].stop : UI[lang].play);
+  if (!on){ const p = btn.closest(".player"); if (p) p.querySelector(".prog span").style.width = "0%"; }
+}
+
+let STOPS = [], openStop = null, openDay = null, mapLines = [], mapVisible = true;
 
 function renderDay(){
   const d = dayById();
-  const order = dayOrder(d);
-  const num = id => order.indexOf(id) + 1;
+  STOPS = buildStops(d);
+  if (openDay !== d.id){ openDay = d.id; openStop = 0; }
   document.documentElement.style.setProperty("--zc", d.color);
-  let html = `<h2>${esc(d.title)}</h2><ul class="sum">` + d.sum.map(x => `<li>${esc(x)}</li>`).join("") + `</ul>` +
-    (d.note ? `<p class="note">${esc(TCARD)}</p>` : "") +
-    `<div class="legend">` + ["walk","metro","train","bus"].map(k => `<span><i style="border-color:${MODE[k].color};${k === "walk" ? "border-top-style:dashed" : ""}"></i>${MODE[k].label}</span>`).join("") + `</div>`;
-  $("zoneinfo").innerHTML = html;
-  $("stops").innerHTML = d.secs.map(s => `<h3 class="sec">${esc(s.h)}</h3>` + s.legs.map(l => {
-    if (l.k === "story") return storyCard(l.a, d.color, num(l.a));
-    if (l.k === "note") return `<p class="legnote">${esc(l.t)}</p>`;
-    const m = MODE[l.k];
-    if (l.k === "do") return `<ul class="legs"><li class="leg do" style="--zc:${d.color}"><span class="ico">${m.ico}</span><div><strong>${num(l.a)}. ${esc(PP[l.a].n)}</strong><div>${esc(l.t)}</div></div></li></ul>`;
-    let meta = "";
-    if (l.k === "walk") meta = `circa ${walkMin(l.a, l.b)} min a piedi, stima con i bambini · <a href="${dirUrl(l.a, l.b, "walking")}" target="_blank" rel="noopener">Indicazioni</a>`;
-    else meta = `<a href="${dirUrl(l.a, l.b, "transit")}" target="_blank" rel="noopener">Indicazioni in Google Maps</a>`;
-    return `<ul class="legs"><li class="leg"><span class="ico">${m.ico}</span><div><div>${num(l.a)}. ${esc(PP[l.a].n)} → ${num(l.b)}. ${esc(PP[l.b].n)}</div><div>${esc(l.t || "")}</div><div class="meta">${meta}</div></div></li></ul>`;
-  }).join("")).join("");
+  $("zoneinfo").innerHTML = `<h2>${esc(d.title)}</h2><ul class="sum">` + d.sum.map(x => `<li>${esc(x)}</li>`).join("") + `</ul>` +
+    `<div class="legendg"><span class="gc gc-n">Noi</span><span class="gc gc-s">Sant Joan</span><span class="gc gc-g">Gòtic</span><span class="gc gc-all">Tutti</span></div>` +
+    `<p class="note">Il colore della linea dice chi si muove. Tocca una tappa per aprirla: spostamento, foto, racconto e audio.</p>` +
+    (d.note ? `<p class="note">${esc(TCARD)}</p>` : "");
+  $("stops").innerHTML = `<div class="stops">` + STOPS.map((s, i) => {
+    const open = i === openStop;
+    const last = i === STOPS.length - 1;
+    let body = s.transfers.map(transferHtml).join("");
+    if (s.kind === "story") body += playerHtml(s.place);
+    else if (s.text) body += `<p class="dotext">${esc(s.text)}</p>`;
+    body += s.notes.map(n => `<p class="legnote">${esc(n)}</p>`).join("");
+    return `<div class="stop${open ? " open" : ""}${last ? " last" : ""}" data-i="${i}" style="--rail:${railBg(s.g)}">
+      <div class="rail"><i class="dot"></i></div>
+      <div class="sw">${s.secStart ? `<div class="secl">${esc(s.sec.h)}</div>` : ""}
+        <div class="scard"><button type="button" class="shead" aria-expanded="${open}">
+          <span class="snum">${s.n}</span>
+          <span class="stxt"><strong>${esc(stopTitle(s))}</strong><span class="gline">${gchips(s.g)}</span><span class="ssub">${esc(stopPreview(s))}</span></span>
+          <span class="sopen"><span>Apri</span>${ic("chev")}</span></button>
+          <div class="sbody">${body}</div></div></div></div>`;
+  }).join("") + `</div>`;
+  $("stops").querySelectorAll(".shead").forEach(b => b.onclick = () => toggleStop(+b.closest(".stop").dataset.i, false));
+  $("stops").querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+    const pl = b.closest(".player"), s = STORY[pl.dataset.s], t = b.dataset.t;
+    stopSpeech();
+    pl.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    pl.querySelector(".stext").textContent = tr(s[t]);
+    pl.querySelector(".play").dataset.t = t;
+  });
   $("stops").querySelectorAll(".play").forEach(b => b.onclick = () => {
     const s = STORY[b.dataset.s];
     playTrack(s.id, b.dataset.t, tr(s[b.dataset.t]), b);
   });
+}
+
+function toggleStop(i, fromMap){
+  stopSpeech();
+  const els = [...document.querySelectorAll(".stop")];
+  const wasOpen = openStop === i && !fromMap;
+  openStop = wasOpen ? null : i;
+  els.forEach((el, k) => {
+    const on = k === openStop;
+    el.classList.toggle("open", on);
+    el.querySelector(".shead").setAttribute("aria-expanded", on);
+  });
+  focusStop(openStop);
+  if (openStop !== null) els[openStop].scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+function focusStop(i){
+  if (!map || typeof L === "undefined") return;
+  mapLines.forEach(m => m.ln.setStyle(i === null ? { weight:4, opacity:.85 } : { weight:m.i === i ? 8 : 3, opacity:m.i === i ? 1 : .3 }));
+  if (i === null) return;
+  const s = STOPS[i], pts = [];
+  s.transfers.forEach(t => { pts.push([PP[t.a].lat, PP[t.a].lon], [PP[t.b].lat, PP[t.b].lon]); });
+  pts.push([PP[s.place].lat, PP[s.place].lon]);
+  const near = pts.filter(p => Math.abs(p[0] - PP.apt.lat) > 0.02 || Math.abs(p[1] - PP.apt.lon) > 0.02);
+  if (near.length) map.fitBounds(L.latLngBounds(near).pad(0.3), { maxZoom:17 });
 }
 
 function ensureMap(){
@@ -877,24 +1061,45 @@ function fitTo(pts){
   map.fitBounds(bounds);
   setTimeout(() => { map.invalidateSize(); map.fitBounds(bounds); }, 120);
 }
-function renderDayMap(){
-  if (!ensureMap()) return;
-  const d = dayById();
-  const order = dayOrder(d);
-  d.secs.forEach(s => s.legs.forEach(l => {
-    if (!MODE[l.k] || l.k === "do") return;
-    const m = MODE[l.k];
-    L.polyline([[PP[l.a].lat, PP[l.a].lon], [PP[l.b].lat, PP[l.b].lon]], { color:m.color, weight:4, opacity:.8, dashArray:m.dash || null }).addTo(layer);
-  }));
-  order.forEach((id, i) => {
-    const icon = L.divIcon({ className:"", html:`<div class="mk" style="background:${d.color}">${i + 1}</div>`, iconSize:[26,26], iconAnchor:[13,13] });
-    L.marker([PP[id].lat, PP[id].lon], { icon }).addTo(layer).bindTooltip((i + 1) + ". " + PP[id].n);
-  });
-  fitTo(order.filter(id => id !== "apt").map(id => [PP[id].lat, PP[id].lon]));
-  $("mapmsg").textContent = "I numeri sono i punti nell'ordine della giornata. Le linee uniscono le fermate in linea retta, non sono il percorso reale. L'aeroporto è fuori dalla vista.";
-}
 
 let showStops = false;
+function renderDayMap(){
+  if (!ensureMap()) return;
+  mapLines = [];
+  const stopIds = new Set(STOPS.map(s => s.place));
+  STOPS.forEach((s, i) => s.transfers.forEach(t => {
+    const ln = L.polyline([[PP[t.a].lat, PP[t.a].lon], [PP[t.b].lat, PP[t.b].lon]], { color:lineColor(t.g), weight:4, opacity:.85, dashArray:t.k === "walk" ? "6 8" : null }).addTo(layer);
+    mapLines.push({ ln, i });
+  }));
+  const seen = new Set();
+  STOPS.forEach(s => s.transfers.forEach(t => [t.a, t.b].forEach(id => {
+    if (stopIds.has(id) || seen.has(id)) return;
+    seen.add(id);
+    L.circleMarker([PP[id].lat, PP[id].lon], { radius:5, color:"#495057", weight:2, fillColor:"#ffffff", fillOpacity:1 }).addTo(layer).bindTooltip(PP[id].n);
+  })));
+  const byPlace = {};
+  STOPS.forEach((s, i) => { (byPlace[s.place] = byPlace[s.place] || []).push(i); });
+  Object.entries(byPlace).forEach(([id, idxs]) => {
+    const s = STOPS[idxs[0]];
+    const icon = L.divIcon({ className:"", html:`<div class="mk" style="background:${railBg(s.g)}">${s.n}</div>`, iconSize:[26,26], iconAnchor:[13,13] });
+    L.marker([PP[id].lat, PP[id].lon], { icon }).addTo(layer)
+      .bindTooltip(idxs.map(k => STOPS[k].n).join(", ") + ". " + PP[id].n)
+      .on("click", () => toggleStop(idxs[0], true));
+  });
+  const all = Object.keys(byPlace).concat([...seen]).filter(id => id !== "apt").map(id => [PP[id].lat, PP[id].lon]);
+  fitTo(all);
+  setTimeout(() => focusStop(openStop), 200);
+  $("mapmsg").textContent = "I numeri sono le tappe. I punti bianchi sono fermate di passaggio. Le linee uniscono i punti in linea retta, non sono il percorso reale. L'aeroporto è fuori dalla vista.";
+}
+
+function updateFab(){ const f = $("mapfab"); if (f) f.hidden = mapVisible || dayId === "links"; }
+function setupFab(){
+  const f = $("mapfab");
+  if (!f || typeof IntersectionObserver === "undefined") return;
+  new IntersectionObserver(es => { mapVisible = es[0].isIntersecting; updateFab(); }).observe($("map"));
+  f.onclick = () => $("map").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
 const HOMES = [
   { id:"room", label:"Room Casa Gràcia" },
   { id:"hostal", label:"Hostal Fernando (Amici Gòtic)" },
@@ -939,7 +1144,7 @@ const LINKS = [
     {t:"TMB · T-casual", u:"https://www.tmb.cat/en/barcelona-fares-metro-bus/t-casual", n:"Scheda ufficiale: 10 viaggi, da 1 a 6 zone. Non vale per le stazioni Aeroport T1 e T2 della L9 Sud. Verifica sul sito come si acquista e se va caricata su T-mobilitat."},
     {t:"TMB · T-familiar", u:"https://www.tmb.cat/en/barcelona-fares-metro-bus/t-familiar", n:"Scheda ufficiale: tessera condivisibile da più persone, 8 viaggi. Controlla prezzo e validità."},
     {t:"Rodalies de Catalunya", u:"https://rodalies.gencat.cat/en/inici/", n:"Orari e avvisi del treno R2 Nord, che collega l'aeroporto con Passeig de Gràcia."},
-    {t:"Aerobús", u:"https://www.aerobusbcn.com/", n:"Sito dell'Aerobús (A1 dal T1, A2 dal T2). Non l'ho potuto aprire da qui, quindi verifica che sia quello ufficiale. Biglietto dedicato, non vale la T-card."},
+    {t:"Aerobús", u:"https://www.aerobusbcn.com/", n:"Alternativa al treno se non funziona: A1 dal T1, A2 dal T2, fino a Plaça de Catalunya. Non l'ho potuto aprire da qui, quindi verifica che sia il sito ufficiale. Biglietto dedicato, non vale la T-card."},
     {t:"Aeroporto di Barcellona (Aena)", u:"https://www.aena.es/en/josep-tarradellas-barcelona-el-prat.html", n:"Informazioni ufficiali su terminal, voli e collegamenti."}
   ]},
   { h:"Biglietti e prenotazioni ufficiali", items:[
@@ -1029,6 +1234,7 @@ function render(){
   else if (dayId === "food"){ renderFood(); renderFoodMap(); }
   else { renderDay(); renderDayMap(); }
   renderCredits();
+  updateFab();
   if (synth && !pickVoice() && synth.getVoices().length) $("mapmsg").textContent = UI[lang].novoice;
 }
 
@@ -1041,6 +1247,7 @@ $("f-it").onclick = () => setLang("it");
 $("f-es").onclick = () => setLang("es");
 window.addEventListener("pagehide", stopSpeech);
 render();
+setupFab();
 </script>
 </body>
 </html>
