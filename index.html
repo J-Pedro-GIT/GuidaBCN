@@ -77,14 +77,13 @@ figcaption a{color:inherit}
 #mv:fullscreen{height:100vh;border-radius:0}
 #mvimg{display:block;width:100%;height:100%;object-fit:contain;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 .mvbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-:root{--gn:#e03131;--gs:#f2b705;--gg:#1c7ed6;--gnt:#ffffff;--gst:#2e2600;--ggt:#ffffff}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gn:#ff6b6b;--gs:#ffd43b;--gg:#4dabf7;--gnt:#2b0b0b;--ggt:#06233f}}
-:root[data-theme="dark"]{--gn:#ff6b6b;--gs:#ffd43b;--gg:#4dabf7;--gnt:#2b0b0b;--ggt:#06233f}
+:root{--gn:#e03131;--gs:#f2b705;--gg:#1c7ed6;--gall:#2f9e44;--gnt:#ffffff;--gst:#2e2600;--ggt:#ffffff;--galt:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gn:#ff6b6b;--gs:#ffd43b;--gg:#4dabf7;--gall:#51cf66;--gnt:#2b0b0b;--ggt:#06233f;--galt:#0b2a12}}
+:root[data-theme="dark"]{--gn:#ff6b6b;--gs:#ffd43b;--gg:#4dabf7;--gall:#51cf66;--gnt:#2b0b0b;--ggt:#06233f;--galt:#0b2a12}
 #chips{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -16px 8px;padding:8px 16px;border-bottom:1px solid var(--line)}
 #map{scroll-margin-top:64px}
 .gc{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;margin-right:4px;font-weight:500;line-height:1.5}
-.gc-n{background:var(--gn);color:var(--gnt)}.gc-s{background:var(--gs);color:var(--gst)}.gc-g{background:var(--gg);color:var(--ggt)}
-.gc-all{background:linear-gradient(to right,var(--gn) 0 33.4%,var(--gs) 33.4% 66.7%,var(--gg) 66.7%);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
+.gc-n{background:var(--gn);color:var(--gnt)}.gc-s{background:var(--gs);color:var(--gst)}.gc-g{background:var(--gg);color:var(--ggt)}.gc-all{background:var(--gall);color:var(--galt)}
 .legendg{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .stops{margin-top:8px}
 .stop{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;scroll-margin-top:70px}
@@ -94,21 +93,28 @@ figcaption a{color:inherit}
 .dot{position:absolute;left:0;top:16px;width:18px;height:18px;border-radius:50%;background:var(--rail);border:3px solid var(--bg);box-sizing:content-box}
 .sw{min-width:0}
 .secl{margin:14px 0 6px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.xfer{margin:0 0 8px;border-radius:12px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 60%,transparent);overflow:hidden}
+.xfer.open{border-style:solid;border-color:var(--accent);background:var(--card)}
+.xhead{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:8px 12px 8px 0;font:inherit;color:var(--ink);cursor:pointer}
+.xhead::before{content:"";align-self:stretch;flex:0 0 8px;background:var(--xc)}
+.xic{flex:0 0 auto;color:var(--muted)}
+.xtxt{flex:1;min-width:0;display:block}
+.xtxt strong{display:block;font-size:.92rem;line-height:1.3}
+.gline{display:block;margin:2px 0}
+.xsub{display:block;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
+.xfer.open .xsub{display:none}
+.sopen{flex:0 0 auto;display:flex;align-items:center;gap:2px;font-size:.8rem;color:var(--accent);font-weight:500}
+.xfer.open .sopen span{display:none}
+.xfer.open .sopen .ic{transform:rotate(180deg)}
+.xbody{display:none;padding:0 12px 10px}
+.xfer.open .xbody{display:block}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
-.stop:not(.open) .scard{background:color-mix(in srgb,var(--card) 62%,transparent)}
-.stop.open .scard{border-color:var(--accent)}
-.shead{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
-.snum{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--rail);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7)}
+.shead{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.snum{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--rail);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
 .stxt{flex:1;min-width:0;display:block}
 .stxt strong{display:block;line-height:1.3}
-.gline{display:block;margin:2px 0}
-.ssub{display:block;font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
-.stop.open .ssub{display:none}
-.sopen{flex:0 0 auto;display:flex;align-items:center;gap:2px;font-size:.8rem;color:var(--accent);font-weight:500}
-.stop.open .sopen span{display:none}
-.stop.open .sopen .ic{transform:rotate(180deg)}
-.sbody{display:none;padding:0 12px 12px}
-.stop.open .sbody{display:block}
+.smap{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sbody{padding:0 12px 12px}
 .ic{width:18px;height:18px;fill:currentColor;vertical-align:-4px}
 .tr{display:flex;gap:10px;margin:8px 0;padding:8px 10px 8px 8px;background:var(--bg);border-radius:10px}
 .trline{flex:0 0 7px;border-radius:4px;background:var(--gcol)}
@@ -118,6 +124,9 @@ figcaption a{color:inherit}
 .pill .ic{width:14px;height:14px}
 .trpath{font-weight:500;font-size:.92rem}
 .dotext{margin:8px 0}
+.meta{font-size:.82rem;color:var(--muted);margin-top:2px}
+.meta a,.xbody a{color:var(--accent)}
+.legnote{margin:8px 0;color:var(--muted);font-size:.9rem}
 .seg{display:flex;background:var(--line);border-radius:99px;padding:3px;margin:10px 0 6px}
 .seg button{flex:1;border:0;background:none;border-radius:99px;padding:6px 8px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:500}
@@ -161,7 +170,7 @@ figcaption a{color:inherit}
   <div class="credits"><strong id="credtitle"></strong><ul id="credits"></ul></div>
 </div>
 
-<button id="mapfab" class="fab" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>Mappa</button>
+<button id="mapfab" class="fab" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg><span>Mappa</span></button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
@@ -842,7 +851,7 @@ function foodExtra(f){
   let h = "";
   if (f.gf) h += `<p class="gf">* ${esc(f.gf)}</p>`;
   if (f.when) h += `<p class="note">${esc(f.when)}</p>`;
-  if (f.near && PP[f.near]) h += `<p class="note">Circa ${walkMinLL(f.lat, f.lon, PP[f.near].lat, PP[f.near].lon)} min a piedi da ${esc(PP[f.near].n)} (stima).</p>`;
+  if (f.near && PP[f.near]) h += `<p class="note">Circa ${walkMinLL(f.lat, f.lon, PP[f.near].lat, PP[f.near].lon)} min a piedi da ${esc(pname(f.near))} (stima).</p>`;
   return h;
 }
 
@@ -870,8 +879,24 @@ function renderDayChips(){
   $("chips").querySelectorAll(".chip").forEach(b => b.onclick = () => { stopSpeech(); dayId = b.dataset.d; render(); });
 }
 
-/* ---------- Interfaccia a linea della metro: tappe collassabili, colori per gruppo ---------- */
-const GROUPS = { n:{label:"Noi", v:"--gn"}, s:{label:"Sant Joan", v:"--gs"}, g:{label:"Gòtic", v:"--gg"} };
+const ES = {"Sab 5":"Sáb 5","Mer 9":"Mié 9","Ristoranti":"Restaurantes","Link utili":"Enlaces útiles","Sabato 5 · solo Amici Gòtic":"Sábado 5 · solo los amigos del Gòtic","Arrivo all'aeroporto di El Prat e trasferimento all'Hostal Fernando, in treno e metro con la T-card.":"Llegada al aeropuerto de El Prat y traslado al Hostal Fernando, en tren y metro con la T-card.","Pomeriggio: visita interna a Casa Batlló, poi discesa a piedi fino alla Cattedrale e al mercatino di Santa Llúcia.":"Tarde: visita interior de la Casa Batlló, luego paseo cuesta abajo hasta la Catedral y el mercadillo de Santa Llúcia.","Sera: cena nel Barri Gòtic o in Plaça Reial.":"Noche: cena en el Barri Gòtic o en la Plaça Reial.","T-casual: 10 viaggi personali. T-familiar: 8 viaggi condivisibili. Dall'aeroporto il treno R2 Nord e il bus 46 accettano queste tessere, l'Aerobús e la metro L9 Sud no. Linee, direzioni e numero di fermate sono da verificare prima di partire.":"T-casual: 10 viajes personales. T-familiar: 8 viajes compartibles. Desde el aeropuerto, el tren R2 Nord y el bus 46 aceptan estas tarjetas; el Aerobús y la metro L9 Sud no. Líneas, direcciones y número de paradas deben comprobarse antes de salir.","Dall'aeroporto all'hostal":"Del aeropuerto al hostal","Aeroporto El Prat (T2, stazione Aeroport)":"Aeropuerto de El Prat (T2, estación Aeroport)","Arrivo a El Prat. Il treno parte dalla stazione Aeroport, vicina al T2. Dal T1 serve la navetta per il T2 (da verificare).":"Llegada a El Prat. El tren sale de la estación Aeroport, junto a la T2. Desde la T1 hace falta el autobús lanzadera a la T2 (por comprobar).","Treno R2 Nord fino a Passeig de Gràcia, circa 26 minuti.":"Tren R2 Nord hasta Passeig de Gràcia, unos 26 minutos.","Stazione Passeig de Gràcia (R2 Nord, L2, L3, L4)":"Estación Passeig de Gràcia (R2 Nord, L2, L3, L4)","Metro L3 direzione Zona Universitària, 2 fermate, fino a Liceu.":"Metro L3 dirección Zona Universitària, 2 paradas, hasta Liceu.","Carrer de Ferran parte dalla Rambla, vicino al Liceu. Il numero 31 è l'hostal.":"El Carrer de Ferran sale de la Rambla, cerca del Liceu. El número 31 es el hostal.","Indicazioni":"Cómo llegar","Indicazioni in Google Maps":"Cómo llegar en Google Maps","Pomeriggio · Casa Batlló e il Barri Gòtic":"Tarde · Casa Batlló y el Barri Gòtic","Dall'hostal alla metro Liceu.":"Del hostal al metro Liceu.","Metro L3 direzione Trinitat Nova, 2 fermate, fino a Passeig de Gràcia.":"Metro L3 dirección Trinitat Nova, 2 paradas, hasta Passeig de Gràcia.","Poche decine di metri sul Passeig de Gràcia.":"Unas decenas de metros por el Passeig de Gràcia.","Passeig de Gràcia in discesa fino a Plaça de Catalunya.":"Passeig de Gràcia cuesta abajo hasta la Plaça de Catalunya.","Per la via pedonale Portal de l'Àngel fino alla Cattedrale.":"Por la calle peatonal Portal de l'Àngel hasta la Catedral.","Rientro all'hostal.":"Vuelta al hostal.","Poco più giù.":"Un poco más abajo.","Cena o tapas in Plaça Reial o nel Barri Gòtic. Racconto in arrivo.":"Cena o tapas en la Plaça Reial o en el Barri Gòtic. Relato próximamente.","Domenica 6 · mattina divisa, poi tutti insieme":"Domingo 6 · mañana por separado, luego todos juntos","Mattina, solo Amici Gòtic: Arc de Triomf e Parc de la Ciutadella, poi in metro alla casa degli Amici Sant Joan, che è il ritrovo.":"Mañana, solo los amigos del Gòtic: Arc de Triomf y Parc de la Ciutadella, luego en metro a casa de los amigos de Sant Joan, que es el punto de encuentro.","13:35: atterraggio a El Prat di voi e degli Amici Sant Joan, treno fino a Passeig de Gràcia. Lì vi dividete: voi a Room Casa Gràcia, loro a Passatge d'Alió, e poi ritrovo tutti alla loro casa.":"13:35: aterrizaje en El Prat de vosotros y de los amigos de Sant Joan, tren hasta Passeig de Gràcia. Allí os separáis: vosotros a Room Casa Gràcia, ellos a Passatge d'Alió, y luego encuentro de todos en su casa.","Tardo pomeriggio, tutti: Sagrada Família da fuori, La Pedrera e Casa Batlló da fuori, poi cena a Gràcia.":"Última hora de la tarde, todos: Sagrada Família por fuera, La Pedrera y Casa Batlló por fuera, luego cena en Gràcia.","Mattina · solo Amici Gòtic":"Mañana · solo amigos del Gòtic","Passeggiata verso l'Arc de Triomf.":"Paseo hacia el Arc de Triomf.","Dentro il Parc de la Ciutadella.":"Dentro del Parc de la Ciutadella.","Rientro all'hostal per il pranzo e gli zaini.":"Vuelta al hostal para comer y dejar las mochilas.","Dall'hostal alla metro Jaume I.":"Del hostal al metro Jaume I.","Metro L4 direzione Trinitat Nova, 4 fermate, fino a Verdaguer.":"Metro L4 dirección Trinitat Nova, 4 paradas, hasta Verdaguer.","A piedi fino alla casa di Passatge d'Alió. In alternativa: L3 da Liceu a Diagonal e L5 fino a Sagrada Família.":"A pie hasta la casa de Passatge d'Alió. Alternativa: L3 de Liceu a Diagonal y L5 hasta Sagrada Família.","Casa Amici Sant Joan, Passatge d'Alió 12":"Casa de los amigos de Sant Joan, Passatge d'Alió 12","Primo pomeriggio · arrivo di voi e degli Amici Sant Joan (atterraggio alle 13:35)":"Primera hora de la tarde · llegada de vosotros y de los amigos de Sant Joan (aterrizaje a las 13:35)","Atterraggio a El Prat (T2) alle 13:35, voi e gli Amici Sant Joan insieme. Stazione Aeroport vicina.":"Aterrizaje en El Prat (T2) a las 13:35, vosotros y los amigos de Sant Joan juntos. Estación Aeroport cerca.","Treno R2 Nord fino a Passeig de Gràcia, circa 26 minuti. Accettato dalla T-card.":"Tren R2 Nord hasta Passeig de Gràcia, unos 26 minutos. Aceptado con la T-card.","Qui vi dividete: voi andate a Room Casa Gràcia, gli Amici Sant Joan a casa loro.":"Aquí os separáis: vosotros vais a Room Casa Gràcia, los amigos de Sant Joan a su casa.","fino a Room Casa Gràcia. In alternativa: metro L3 fino a Diagonal, 1 fermata.":"Hasta Room Casa Gràcia. Alternativa: metro L3 hasta Diagonal, 1 parada.","depositare gli zaini.":"Dejar las mochilas.","metro L4 direzione Trinitat Nova, 2 fermate (Girona e Verdaguer), fino a Verdaguer.":"Metro L4 dirección Trinitat Nova, 2 paradas (Girona y Verdaguer), hasta Verdaguer.","a piedi fino a Passatge d'Alió 12.":"A pie hasta Passatge d'Alió 12.","fino a Passatge d'Alió 12, la casa degli Amici Sant Joan: ritrovo di tutti.":"Hasta Passatge d'Alió 12, la casa de los amigos de Sant Joan: punto de encuentro de todos.","Tardo pomeriggio · tutti insieme":"Última hora de la tarde · todos juntos","Fino alla Sagrada Família, facciata della Natività.":"Hasta la Sagrada Família, fachada de la Natividad.","Giro attorno alla basilica fino alla facciata della Passione.":"Vuelta alrededor de la basílica hasta la fachada de la Pasión.","Alla metro Sagrada Família.":"Al metro Sagrada Família.","Metro L5 direzione Cornellà, 2 fermate, fino a Diagonal. A piedi sono 25-30 minuti: la metro risparmia le gambe.":"Metro L5 dirección Cornellà, 2 paradas, hasta Diagonal. A pie son 25-30 minutos: el metro ahorra piernas.","Pochi passi dall'uscita.":"Pocos pasos desde la salida.","Passeig de Gràcia in discesa.":"Passeig de Gràcia cuesta abajo.","Alla stazione di Passeig de Gràcia.":"A la estación de Passeig de Gràcia.","Metro L3 direzione Zona Universitària, 1 fermata, fino a Diagonal. In alternativa: 15-20 minuti a piedi in salita.":"Metro L3 dirección Zona Universitària, 1 parada, hasta Diagonal. Alternativa: 15-20 minutos a pie cuesta arriba.","Fino a Plaça de la Vila de Gràcia.":"Hasta la Plaça de la Vila de Gràcia.","Pochi passi.":"Pocos pasos.","Rientro a Room Casa Gràcia.":"Vuelta a Room Casa Gràcia.","Cena a Gràcia: Plaça de la Vila (più tranquilla) oppure Plaça del Sol (più vivace). Vedi la scheda Ristoranti.":"Cena en Gràcia: Plaça de la Vila (más tranquila) o Plaça del Sol (más animada). Mira la pestaña Restaurantes.","Lunedì 7 · giornata piena, tutti insieme":"Lunes 7 · día completo, todos juntos","Ritrovo alle 10:00 a Plaça de Catalunya.":"Encuentro a las 10:00 en la Plaça de Catalunya.","10:30-12:30: free tour del Barri Gòtic con la guida, che finisce a Santa Maria del Mar. Qui sotto i racconti da ascoltare nelle tappe.":"10:30-12:30: free tour del Barri Gòtic con el guía, que termina en Santa Maria del Mar. Debajo, los relatos para escuchar en las paradas.","Pranzo dalle 12:30 alle 14:30 nel Born.":"Comida de 12:30 a 14:30 en el Born.","Alle 15:30 ingresso a Park Güell, con tramonto intorno alle 17:20. Sera a Gràcia, in Plaça de la Virreina.":"A las 15:30 entrada al Park Güell, con puesta de sol hacia las 17:20. Noche en Gràcia, en la Plaça de la Virreina.","Verso il ritrovo (10:00)":"Hacia el punto de encuentro (10:00)","dalla casa alla metro Diagonal.":"De casa al metro Diagonal.","metro L3 direzione Zona Universitària, 2 fermate, fino a Catalunya, circa 4 minuti.":"Metro L3 dirección Zona Universitària, 2 paradas, hasta Catalunya, unos 4 minutos.","a piedi fino a Verdaguer.":"A pie hasta Verdaguer.","metro L4 direzione La Pau fino a Urquinaona, circa 3 fermate.":"Metro L4 dirección La Pau hasta Urquinaona, unas 3 paradas.","dall'uscita di Urquinaona a Plaça de Catalunya, lungo Ronda de Sant Pere.":"De la salida de Urquinaona a la Plaça de Catalunya, por la Ronda de Sant Pere.","risalendo La Rambla.":"Subiendo por La Rambla.","Mattina · free tour con la guida (10:30-12:30)":"Mañana · free tour con el guía (10:30-12:30)","Il tour lo conduce la guida: non servono indicazioni di spostamento. Il percorso va da Plaça de Catalunya alla Cattedrale e finisce a Santa Maria del Mar, nel Born. Questi sono i racconti da ascoltare in queste tappe.":"El tour lo conduce el guía: no hacen falta indicaciones de desplazamiento. El recorrido va de la Plaça de Catalunya a la Catedral y termina en Santa Maria del Mar, en el Born. Estos son los relatos para escuchar en estas paradas.","Pranzo · 12:30-14:30":"Comida · 12:30-14:30","Fino al Passeig del Born.":"Hasta el Passeig del Born.","Pranzo nel Born. Molte tapas sono naturalmente senza glutine, da verificare. Vedi la scheda Ristoranti.":"Comida en el Born. Muchas tapas son naturalmente sin gluten, por comprobar. Mira la pestaña Restaurantes.","Pomeriggio · Park Güell (ingresso alle 15:30)":"Tarde · Park Güell (entrada a las 15:30)","Dal Born alla metro Jaume I.":"Del Born al metro Jaume I.","Metro L4 direzione Trinitat Nova, 2 fermate, fino a Passeig de Gràcia.":"Metro L4 dirección Trinitat Nova, 2 paradas, hasta Passeig de Gràcia.","Cambio sulla L3 direzione Trinitat Nova: Diagonal, Fontana, Lesseps (3 fermate). Con le coincidenze contate 45-50 minuti in tutto.":"Cambio a la L3 dirección Trinitat Nova: Diagonal, Fontana, Lesseps (3 paradas). Con los transbordos, contad 45-50 minutos en total.","In salita fino ai cancelli, circa 15-20 minuti.":"Cuesta arriba hasta la entrada, unos 15-20 minutos.","Il tramonto è intorno alle 17:20.":"La puesta de sol es hacia las 17:20.","Sera · Gràcia":"Noche · Gràcia","Discesa verso Gràcia.":"Bajada hacia Gràcia.","Aperitivo e cena in Plaça de la Virreina. Racconto in arrivo.":"Aperitivo y cena en la Plaça de la Virreina. Relato próximamente.","Rientro a Room Casa Gràcia. Gli altri tornano in metro (linee da verificare).":"Vuelta a Room Casa Gràcia. Los demás vuelven en metro (líneas por comprobar).","Martedì 8 · festa dell'Immacolata, solo voi":"Martes 8 · fiesta de la Inmaculada, solo vosotros","La mattina dipende dai biglietti o dalla voglia di camminare: piano base con porto e Barceloneta, oppure Sagrada Família dentro, oppure Casa Batlló dentro.":"La mañana depende de las entradas o de las ganas de caminar: plan base con puerto y Barceloneta, o Sagrada Família por dentro, o Casa Batlló por dentro.","Il pomeriggio e la sera sono con i parenti: Boqueria, Plaça Reial o birre e tapas a Gràcia.":"La tarde y la noche son con los familiares: Boqueria, Plaça Reial o cervezas y tapas en Gràcia.","Piano base · porto e Barceloneta":"Plan base · puerto y Barceloneta","Alla metro Diagonal.":"Al metro Diagonal.","Metro L3 diretta fino a Drassanes, circa 10 minuti.":"Metro L3 directo hasta Drassanes, unos 10 minutos.","Fino al Mirador de Colom.":"Hasta el Mirador de Colom.","Mirador de Colom. Racconto in arrivo.":"Mirador de Colom. Relato próximamente.","Sulla passerella Rambla de Mar fino al Moll de la Fusta, dove ci sono giostre e bancarelle del Nadal al Port.":"Por la pasarela Rambla de Mar hasta el Moll de la Fusta, donde hay atracciones y puestos del Nadal al Port.","Moll de la Fusta. Racconto in arrivo.":"Moll de la Fusta. Relato próximamente.","Fino alla spiaggia della Barceloneta.":"Hasta la playa de la Barceloneta.","Spiaggia della Barceloneta":"Playa de la Barceloneta","Spiaggia della Barceloneta. Racconto in arrivo.":"Playa de la Barceloneta. Relato próximamente.","Rientro con la L4 da Barceloneta, 3 fermate, fino a Passeig de Gràcia (oppure L3 da Drassanes).":"Vuelta con la L4 desde Barceloneta, 3 paradas, hasta Passeig de Gràcia (o L3 desde Drassanes).","Alternativa A · Sagrada Família dentro (se si liberano biglietti 10:00-11:00)":"Alternativa A · Sagrada Família por dentro (si se liberan entradas de 10:00 a 11:00)","Metro L5 direzione Vall d'Hebron, 2 fermate, fino a Sagrada Família.":"Metro L5 dirección Vall d'Hebron, 2 paradas, hasta Sagrada Família.","Alla basilica.":"A la basílica.","Passeggiata sul Passeig de Sant Joan, con le aree giochi lungo il viale.":"Paseo por el Passeig de Sant Joan, con las zonas de juegos a lo largo de la avenida.","Alternativa B · Casa Batlló dentro":"Alternativa B · Casa Batlló por dentro","Da Room Casa Gràcia a Casa Batlló, lungo Passeig de Gràcia.":"De Room Casa Gràcia a la Casa Batlló, por el Passeig de Gràcia.","Pomeriggio e sera · con i parenti":"Tarde y noche · con los familiares","Verso La Boqueria.":"Hacia La Boqueria.","Fino a Plaça Reial.":"Hasta la Plaça Reial.","Plaça Reial. Racconto in arrivo. Vedi la scheda Ristoranti per i panini senza glutine.":"Plaça Reial. Relato próximamente. Mira la pestaña Restaurantes para los bocadillos sin gluten.","Oppure birre artigianali e tapas a Gràcia: La Cervesera Artesana o La Rovira (scheda Ristoranti).":"O cervezas artesanales y tapas en Gràcia: La Cervesera Artesana o La Rovira (pestaña Restaurantes).","Mercoledì 9 · partenza":"Miércoles 9 · salida","Check-out da Room Casa Gràcia e trasferimento in aeroporto in treno, con la T-card.":"Check-out de Room Casa Gràcia y traslado al aeropuerto en tren, con la T-card.","Verso l'aeroporto":"Hacia el aeropuerto","Da Room Casa Gràcia alla stazione Passeig de Gràcia. In alternativa: metro L3 fino a Passeig de Gràcia.":"De Room Casa Gràcia a la estación de Passeig de Gràcia. Alternativa: metro L3 hasta Passeig de Gràcia.","Treno R2 Nord diretto al T2.":"Tren R2 Nord directo a la T2.","Forchetta: locale. Asterisco: locale indicato per celiaci (da verificare). Casetta: dove dormite.":"Tenedor: local. Asterisco: local indicado para celíacos (por comprobar). Casita: dónde dormís.","Ristoranti e locali":"Restaurantes y locales","La mappa mostra tutti i locali e le tre case. L'elenco si completa piano piano: per ora ci sono i posti che avete nominato nel piano.":"El mapa muestra todos los locales y las tres casas. La lista se completa poco a poco: por ahora están los sitios que nombrasteis en el plan.","Mostra anche le tappe del programma":"Mostrar también las paradas del programa","* Indicato come adatto ai celiaci da una ricerca fatta da voi: non l'ho verificato. Controlla sempre con il personale del locale prima di ordinare, e verifica indirizzo, orari e giorni di chiusura.":"* Indicado como apto para celíacos por una búsqueda hecha por vosotros: no lo he verificado. Comprueba siempre con el personal del local antes de pedir, y verifica dirección, horarios y días de cierre.","Plaça de la Virreina · lunedì sera, dopo Park Güell":"Plaça de la Virreina · lunes por la noche, después del Park Güell","Plaça de la Vila de Gràcia · domenica sera (opzione raccolta)":"Plaça de la Vila de Gràcia · domingo por la noche (opción recogida)","Plaça del Sol · domenica sera (opzione vivace)":"Plaça del Sol · domingo por la noche (opción animada)","Plaça Reial e Barri Gòtic · sabato sera (Amici Gòtic) o martedì":"Plaça Reial y Barri Gòtic · sábado por la noche (amigos del Gòtic) o martes","El Born e Barceloneta · cava (alternative a Can Paixano)":"El Born y Barceloneta · cava (alternativas a Can Paixano)","Eixample e centro":"Eixample y centro","Prenotare in anticipo.":"Reservar con antelación.","* Indicato come 100% senza glutine: pizze sottili, pasta e birre artigianali. Da verificare con il locale.":"* Indicado como 100% sin gluten: pizzas finas, pasta y cervezas artesanales. Por comprobar con el local.","Tapas baschi e spagnoli: pintxos, tapas calde e fredde, piatti da condividere. Ambiente informale, adatto ai bambini.":"Tapas vascas y españolas: pintxos, tapas calientes y frías, platos para compartir. Ambiente informal, apto para niños.","* Indicato come attento ai celiaci: carta specifica, pane dedicato, tapas adattabili. Da verificare con il locale.":"* Indicado como atento a los celíacos: carta específica, pan dedicado, tapas adaptables. Por comprobar con el local.","Cucina catalana tradizionale: carni, pesce, verdure di stagione. Per una vera cena seduti con calma, meglio prenotare.":"Cocina catalana tradicional: carnes, pescado, verduras de temporada. Para una cena de verdad, sentados con calma, mejor reservar.","* Indicato come molto preparato: gran parte del menù è naturalmente senza glutine. Da verificare con il locale.":"* Indicado como muy preparado: gran parte de la carta es naturalmente sin gluten. Por comprobar con el local.","Street food spagnolo e internazionale: pulled pork, patatine, bocadillos. Per una cena informale e veloce.":"Street food español e internacional: pulled pork, patatas, bocadillos. Para una cena informal y rápida.","* Indicato con panini senza glutine e friggitrice separata. Da verificare con il locale.":"* Indicado con bocadillos sin gluten y freidora separada. Por comprobar con el local.","Vermuteria e tapas catalane: conserve, formaggi, salumi iberici, tortilla, piatti del giorno. Birre artigianali a prezzi onesti.":"Vermutería y tapas catalanas: conservas, quesos, embutidos ibéricos, tortilla, platos del día. Cervezas artesanales a precios honestos.","* Opzioni naturalmente senza glutine, chiedendo il pane a parte. Da verificare con il locale.":"* Opciones naturalmente sin gluten, pidiendo el pan aparte. Por comprobar con el local.","Tavolini all'aperto davanti alla chiesetta, nella piazza pedonale alberata. Ideale per aperitivo, cava o vermut con patatine, olive e tapas semplici.":"Mesas al aire libre frente a la iglesita, en la plaza peatonal arbolada. Ideal para aperitivo, cava o vermut con patatas, aceitunas y tapas sencillas.","Birrificio artigianale storico, ampio e informale, con birre proprie e tapas.":"Cervecería artesanal histórica, amplia e informal, con cervezas propias y tapas.","* Indicata una selezione di birre senza glutine e tapas adattabili. Da verificare con il locale.":"* Indicada una selección de cervezas sin gluten y tapas adaptables. Por comprobar con el local.","Bar della piazza (torre dell'orologio)":"Bar de la plaza (torre del reloj)","Piazza chiusa al traffico con la torre dell'orologio, sicura per i bambini. I bar con dehors offrono tapas classiche: tortilla, jamón, formaggi, pimientos. Verifica se le patatine usano una friggitrice dedicata.":"Plaza cerrada al tráfico con la torre del reloj, segura para los niños. Los bares con terraza ofrecen tapas clásicas: tortilla, jamón, quesos, pimientos. Verifica si las patatas usan una freidora dedicada.","Tapas catalane casalinghe, con tavolini direttamente sulla piazza.":"Tapas catalanas caseras, con mesas directamente en la plaza.","* Indicata una buona gestione, con molte opzioni sicure: tortilla, verdure, carne, patatas bravas. Da verificare con il locale.":"* Indicada una buena gestión, con muchas opciones seguras: tortilla, verduras, carne, patatas bravas. Por comprobar con el local.","Storico punto di ritrovo con ampia terrazza: un calice di cava o una bibita con stuzzichini semplici, mentre i bambini giocano nella piazza.":"Histórico punto de encuentro con amplia terraza: una copa de cava o una bebida con aperitivos sencillos, mientras los niños juegan en la plaza.","Uno dei locali più noti della piazza porticata, con tavoli ampi per gruppi e famiglie.":"Uno de los locales más conocidos de la plaza porticada, con mesas amplias para grupos y familias.","* Paella e piatti di riso naturalmente senza glutine, da segnalare al cameriere. Da verificare con il locale.":"* Paella y platos de arroz naturalmente sin gluten, hay que avisar al camarero. Por comprobar con el local.","Terrazza scenografica sotto i portici, cucina catalana rivisitata.":"Terraza espectacular bajo los soportales, cocina catalana reinterpretada.","* Indicate diverse opzioni adattabili senza glutine. Da verificare con il locale.":"* Indicadas varias opciones adaptables sin gluten. Por comprobar con el local.","Panini caldi, dietro Plaça de Sant Jaume, vicino alla Cattedrale.":"Bocadillos calientes, detrás de la Plaça de Sant Jaume, cerca de la Catedral.","* Indicato con panini alla piastra e pane senza glutine dedicato. Da verificare con il locale.":"* Indicado con bocadillos a la plancha y pan sin gluten dedicado. Por comprobar con el local.","Cava a prezzi bassissimi e panini caldi. Da verificare i giorni di chiusura: potrebbe essere chiuso domenica 6 e martedì 8.":"Cava a precios bajísimos y bocadillos calientes. Hay que comprobar los días de cierre: podría estar cerrado el domingo 6 y el martes 8.","Il tuo piano lo vedeva lunedì.":"Tu plan lo preveía el lunes.","Istituzione storica del cava dagli anni Venti, con ceramiche blu alle pareti e qualche tavolino oltre al bancone. Non prenota: meglio arrivare presto.":"Institución histórica del cava desde los años veinte, con cerámicas azules en las paredes y alguna mesa además de la barra. No reserva: mejor llegar pronto.","* Tapas indicate come naturalmente senza glutine: boquerones, acciughe, formaggi, jamón, tortilla. Da verificare con il locale.":"* Tapas indicadas como naturalmente sin gluten: boquerones, anchoas, quesos, jamón, tortilla. Por comprobar con el local.","Indicato come chiuso il lunedì: non va bene per il pranzo di lunedì 7.":"Indicado como cerrado los lunes: no sirve para la comida del lunes 7.","Enoteca storica con dehors sulla piazza pedonale, davanti a Santa Maria del Mar: più comoda con i bambini. Cava e vini catalani al calice, taglieri di salumi, formaggi e conserve di pesce.":"Enoteca histórica con terraza en la plaza peatonal, frente a Santa Maria del Mar: más cómoda con niños. Cava y vinos catalanes por copas, tablas de embutidos, quesos y conservas de pescado.","Bodega verace con botti di legno e prezzi onesti, a pochi passi dalla spiaggia della Barceloneta. Cava fresco, vermut e tapas di mare.":"Bodega auténtica con barricas de madera y precios honestos, a pocos pasos de la playa de la Barceloneta. Cava fresco, vermut y tapas de mar.","Pensata per martedì mattina.":"Pensada para el martes por la mañana.","Davanti all'ex mercato del Born, con tavoli comodi per gruppi e tapas espresse.":"Frente al antiguo mercado del Born, con mesas cómodas para grupos y tapas rápidas.","* Indicato con personale attento a celiachia e allergie. Da verificare con il locale.":"* Indicado con personal atento a la celiaquía y a las alergias. Por comprobar con el local.","Pensato per il pranzo di lunedì.":"Pensado para la comida del lunes.","Bar di tapas nel Born. Conviene prenotare o arrivare presto.":"Bar de tapas en el Born. Conviene reservar o llegar pronto.","Viale pedonale con locali e tavolini all'aperto per tapas e birre.":"Paseo peatonal con locales y mesas al aire libre para tapas y cervezas.","* Dal tuo testo: tapas naturalmente senza glutine, da verificare.":"* Según tu texto: tapas naturalmente sin gluten, por comprobar.","Carrer de Còrsega 336 (posizione sulla mappa approssimativa)":"Carrer de Còrsega 336 (posición en el mapa aproximada)","Vicino a Room Casa Gràcia e alla metro Diagonal.":"Cerca de Room Casa Gràcia y del metro Diagonal.","* Indicato come 100% senza glutine: hamburger gourmet e patatine. Da verificare con il locale.":"* Indicado como 100% sin gluten: hamburguesas gourmet y patatas. Por comprobar con el local.","Birre artigianali catalane, vini naturali, tapas e ambiente informale.":"Cervezas artesanales catalanas, vinos naturales, tapas y ambiente informal.","Attenzione: tu hai scritto Carrer de la Diputació 241, mentre la mappa lo mette in Carrer de Casp 55. Da verificare.":"Atención: tú has escrito Carrer de la Diputació 241, mientras que el mapa lo sitúa en Carrer de Casp 55. Por comprobar.","Coni di jamón e formaggio, frutta fresca e pesce alla piastra nei banchi interni. Chiuso la domenica.":"Conos de jamón y queso, fruta fresca y pescado a la plancha en los puestos interiores. Cerrado los domingos.","Pensato per martedì.":"Pensado para el martes.","Tra Còrsega e Diagonal":"Entre Còrsega y Diagonal","Marciapiedi larghissimi, parchi giochi al centro del viale e molti bar con tavolini fuori.":"Aceras anchísimas, parques infantiles en el centro de la avenida y muchos bares con mesas fuera.","Siti ufficiali, biglietti e mappe. La pagina si completa piano piano.":"Sitios oficiales, entradas y mapas. La página se completa poco a poco.","Rivenditori come Tiqets o Headout non sono i siti ufficiali: i prezzi e le condizioni possono essere diversi. Controlla sempre prezzi, orari e regole direttamente sul sito dell'attrazione.":"Revendedores como Tiqets o Headout no son los sitios oficiales: los precios y las condiciones pueden ser diferentes. Comprueba siempre precios, horarios y normas directamente en el sitio de la atracción.","Mappa della metro":"Mapa del metro","Intera":"Completo","Schermo intero":"Pantalla completa","Trascina per spostarti, pizzica o usa la rotella per ingrandire, doppio tocco per zoomare. Mappa non ufficiale di ItsAstrid,":"Arrastra para moverte, pellizca o usa la rueda para ampliar, doble toque para hacer zoom. Mapa no oficial de ItsAstrid,",", basata sul disegno di Jug Cerović e Martí Ruiz per ATM Barcelona, con metro, Rodalies, FGC e tram. Per la rete ufficiale e gli avvisi di servizio guarda il sito TMB.":", basado en el diseño de Jug Cerović y Martí Ruiz para ATM Barcelona, con metro, Rodalies, FGC y tranvía. Para la red oficial y los avisos de servicio consulta la web de TMB.","Metro, treni e aeroporto":"Metro, trenes y aeropuerto","TMB (metro e bus di Barcellona)":"TMB (metro y bus de Barcelona)","Sito ufficiale: stato delle linee, avvisi di servizio e tariffe.":"Sitio oficial: estado de las líneas, avisos de servicio y tarifas.","Scheda ufficiale: 10 viaggi, da 1 a 6 zone. Non vale per le stazioni Aeroport T1 e T2 della L9 Sud. Verifica sul sito come si acquista e se va caricata su T-mobilitat.":"Ficha oficial: 10 viajes, de 1 a 6 zonas. No vale para las estaciones Aeroport T1 y T2 de la L9 Sud. Verifica en la web cómo se compra y si hay que cargarla en T-mobilitat.","Scheda ufficiale: tessera condivisibile da più persone, 8 viaggi. Controlla prezzo e validità.":"Ficha oficial: tarjeta compartible entre varias personas, 8 viajes. Comprueba precio y validez.","Orari e avvisi del treno R2 Nord, che collega l'aeroporto con Passeig de Gràcia.":"Horarios y avisos del tren R2 Nord, que conecta el aeropuerto con Passeig de Gràcia.","Alternativa al treno se non funziona: A1 dal T1, A2 dal T2, fino a Plaça de Catalunya. Non l'ho potuto aprire da qui, quindi verifica che sia il sito ufficiale. Biglietto dedicato, non vale la T-card.":"Alternativa al tren si no funciona: A1 desde la T1, A2 desde la T2, hasta la Plaça de Catalunya. No he podido abrirlo desde aquí, así que verifica que sea el sitio oficial. Billete propio, no vale la T-card.","Aeroporto di Barcellona (Aena)":"Aeropuerto de Barcelona (Aena)","Informazioni ufficiali su terminal, voli e collegamenti.":"Información oficial sobre terminales, vuelos y conexiones.","Biglietti e prenotazioni ufficiali":"Entradas y reservas oficiales","Biglietti del sito ufficiale. Prenota in anticipo; controlla orari, torri e regole per i bambini.":"Entradas del sitio oficial. Reserva con antelación; comprueba horarios, torres y normas para niños.","Sito ufficiale: ingresso con orario. Per lunedì 7 serve il biglietto delle 15:30.":"Sitio oficial: entrada con hora. Para el lunes 7 hace falta la entrada de las 15:30.","Sito ufficiale. Visita interna sabato 5, oppure martedì 8 come alternativa.":"Sitio oficial. Visita interior el sábado 5, o el martes 8 como alternativa.","Sito ufficiale. Domenica 6 la vedete solo da fuori.":"Sitio oficial. El domingo 6 solo la veis por fuera.","Da aggiungere: link della prenotazione e punto di ritrovo.":"Por añadir: enlace de la reserva y punto de encuentro.","Natale e città":"Navidad y ciudad","Barcelona Nadal (Comune)":"Barcelona Nadal (Ayuntamiento)","Luci, mercatini e programma di Natale della città.":"Luces, mercadillos y programa de Navidad de la ciudad.","Mercatino davanti alla Cattedrale. Le date del 2026 non sono confermate. Il sito non rispondeva ai miei controlli automatici: verifica.":"Mercadillo frente a la Catedral. Las fechas de 2026 no están confirmadas. El sitio no respondía a mis comprobaciones automáticas: verifica.","Sito turistico ufficiale della città.":"Sitio turístico oficial de la ciudad.","Da aggiungere":"Por añadir","Altri link":"Otros enlaces","Meteo, farmacie, numeri utili, assicurazione. Scrivimi cosa vuoi tenere qui.":"Tiempo, farmacias, números útiles, seguro. Dime qué quieres tener aquí.","Mappa della metro di Barcellona":"Mapa del metro de Barcelona","Mappa della rete di metro, Rodalies, FGC e tram di Barcellona":"Mapa de la red de metro, Rodalies, FGC y tranvía de Barcelona"};
+/* ---------- Tappe fisse, spostamenti collassabili, colori per gruppo ---------- */
+const GROUPS = { n:{v:"--gn"}, s:{v:"--gs"}, g:{v:"--gg"} };
+const GL = { it:{ n:"Noi", s:"Sant Joan", g:"Gòtic", all:"Tutti" }, es:{ n:"Nosotros", s:"Sant Joan", g:"Gòtic", all:"Todos" } };
+const glabel = k => GL[lang][k];
+const SX = {
+  it:{ xfer:"Spostamento", xfers:"Spostamenti", open:"Apri", walk:"A piedi", metro:"Metro", train:"Treno", bus:"Bus",
+       walkS:n => "A piedi, circa " + n + " min", onmap:"Vedi sulla mappa", map:"Mappa", back:n => "Torna alla tappa " + n,
+       openAll:"Apri tutti gli spostamenti", closeAll:"Chiudi tutti gli spostamenti",
+       legend:"Il colore dice chi si muove: rosso noi, giallo Sant Joan, azzurro Gòtic, verde tutti insieme. Gli spostamenti si aprono con un tocco, le tappe sono sempre visibili.",
+       mapmsg:"I numeri sono le tappe. I punti bianchi sono fermate di passaggio. Le linee uniscono i punti in linea retta, non sono il percorso reale: verde = tutti insieme, a strisce = due gruppi. L'aeroporto è fuori dalla vista." },
+  es:{ xfer:"Desplazamiento", xfers:"Desplazamientos", open:"Abrir", walk:"A pie", metro:"Metro", train:"Tren", bus:"Bus",
+       walkS:n => "A pie, unos " + n + " min", onmap:"Ver en el mapa", map:"Mapa", back:n => "Volver a la parada " + n,
+       openAll:"Abrir todos los desplazamientos", closeAll:"Cerrar todos los desplazamientos",
+       legend:"El color indica quién se mueve: rojo nosotros, amarillo Sant Joan, azul Gòtic, verde todos juntos. Los desplazamientos se abren con un toque, las paradas están siempre visibles.",
+       mapmsg:"Los números son las paradas. Los puntos blancos son paradas de paso. Las líneas unen los puntos en línea recta, no son el recorrido real: verde = todos juntos, a rayas = dos grupos. El aeropuerto queda fuera de la vista." }
+};
+const sx = () => SX[lang];
 const SECG = {
   "Dall'aeroporto all'hostal":"g",
   "Pomeriggio · Casa Batlló e il Barri Gòtic":"g",
@@ -891,23 +916,29 @@ const ICONS = {
 };
 ICONS.train = ICONS.metro;
 const ic = (name, cls) => `<svg class="ic ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
-const MODELBL = { walk:"A piedi", metro:"Metro", train:"Treno", bus:"Bus" };
 
 function normG(s){ return ["n","s","g"].filter(k => (s || "").includes(k)).join(""); }
 function railBg(g){
   g = normG(g) || "nsg";
+  if (g.length === 3) return "var(--gall)";
   const cols = [...g].map(k => `var(${GROUPS[k].v})`);
   if (cols.length === 1) return cols[0];
-  const st = 100 / cols.length;
-  return "linear-gradient(to right," + cols.map((c, i) => `${c} ${i * st}% ${(i + 1) * st}%`).join(",") + ")";
+  return `linear-gradient(to right,${cols[0]} 0 50%,${cols[1]} 50% 100%)`;
 }
 function gchips(g){
   g = normG(g) || "nsg";
-  if (g.length === 3) return `<span class="gc gc-all">Tutti</span>`;
-  return [...g].map(k => `<span class="gc gc-${k}">${GROUPS[k].label}</span>`).join("");
+  if (g.length === 3) return `<span class="gc gc-all">${glabel("all")}</span>`;
+  return [...g].map(k => `<span class="gc gc-${k}">${glabel(k)}</span>`).join("");
 }
-function gcol(k){ return getComputedStyle(document.documentElement).getPropertyValue(GROUPS[k].v).trim() || "#495057"; }
-function lineColor(g){ g = normG(g); return g.length === 1 ? gcol(g) : "#495057"; }
+function cssVar(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#495057"; }
+function gcol(k){ return cssVar(GROUPS[k].v); }
+function legLines(t){
+  const g = normG(t.g), walk = t.k === "walk";
+  if (g.length === 1) return [{ color:gcol(g), dashArray:walk ? "6 8" : null, dashOffset:"0" }];
+  if (g.length === 3) return [{ color:cssVar("--gall"), dashArray:walk ? "6 8" : null, dashOffset:"0" }];
+  const a = [...g];
+  return [{ color:gcol(a[0]), dashArray:"12 12", dashOffset:"0" }, { color:gcol(a[1]), dashArray:"12 12", dashOffset:"12" }];
+}
 
 const PFX = { "Voi":"n", "Amici Sant Joan":"s", "Amici Gòtic":"g" };
 function legGroup(d, sec, l){
@@ -934,33 +965,41 @@ function buildStops(d){
       pend.push({ k:l.k, a:l.a, b:l.b, t:stripPfx(l.t), g:legGroup(d, sec, l) });
     });
     if (pend.length){ const last = pend[pend.length - 1]; add(last.b, "arrivo", uni(pend), null); }
+    if (notes.length && stops.length){ const ls = stops[stops.length - 1]; ls.notes = ls.notes.concat(notes); }
   });
   return stops;
 }
 
+const trIt = s => (lang === "es" && typeof ES !== "undefined" && ES[s]) ? ES[s] : s;
 function shortLeg(l){
-  if (l.k === "walk") return "A piedi, circa " + walkMin(l.a, l.b) + " min";
-  const t = (l.t || "").split(".")[0];
+  if (l.k === "walk") return sx().walkS(walkMin(l.a, l.b));
+  const t = trIt(l.t || "").split(".")[0];
   return t.length > 54 ? t.slice(0, 52) + "…" : t;
 }
-function stopTitle(s){ return s.kind === "story" ? tr(STORY[s.place].title) : PP[s.place].n; }
-function stopPreview(s){
-  if (s.transfers.length){
-    const parts = s.transfers.slice(0, 2).map(shortLeg).join(" · ");
-    return parts + (s.transfers.length > 2 ? " …" : "");
-  }
-  if (s.kind === "story") return "Foto, racconto e audio";
-  return (s.text || "").slice(0, 70);
-}
+function pname(id){ return STORY[id] ? tr(STORY[id].title) : trIt(PP[id].n); }
+function stopTitle(s){ return pname(s.place); }
+
 function transferHtml(t){
-  const m = MODELBL[t.k];
+  const m = sx()[t.k];
   let meta = "";
   if (t.k === "walk") meta = `circa ${walkMin(t.a, t.b)} min a piedi, stima con i bambini · <a href="${dirUrl(t.a, t.b, "walking")}" target="_blank" rel="noopener">Indicazioni</a>`;
   else meta = `<a href="${dirUrl(t.a, t.b, "transit")}" target="_blank" rel="noopener">Indicazioni in Google Maps</a>`;
   return `<div class="tr" style="--gcol:${railBg(t.g)}"><span class="trline"></span><div class="trbody">
     <div class="trtop"><span class="pill">${ic(t.k)} ${m}</span> ${gchips(t.g)}</div>
-    <div class="trpath">${esc(PP[t.a].n)} → ${esc(PP[t.b].n)}</div>
+    <div class="trpath">${esc(pname(t.a))} → ${esc(pname(t.b))}</div>
     <div>${esc(t.t || "")}</div><div class="meta">${meta}</div></div></div>`;
+}
+function xferHtml(s, i){
+  if (!s.transfers.length) return "";
+  const gs = [...new Set(s.transfers.map(t => normG(t.g)))];
+  const n = s.transfers.length;
+  const stripe = gs.length === 1 ? railBg(gs[0]) : "#868e96";
+  const sum = s.transfers.slice(0, 2).map(shortLeg).join(" · ") + (n > 2 ? " …" : "");
+  return `<div class="xfer" data-i="${i}" style="--xc:${stripe}"><button type="button" class="xhead" aria-expanded="false">
+    <span class="xic">${ic(s.transfers[0].k)}</span>
+    <span class="xtxt"><strong>${n > 1 ? sx().xfers + " (" + n + ")" : sx().xfer}</strong><span class="gline">${gs.map(gchips).join("")}</span><span class="xsub">${esc(sum)}</span></span>
+    <span class="sopen"><span>${sx().open}</span>${ic("chev")}</span></button>
+    <div class="xbody">${s.transfers.map(transferHtml).join("")}</div></div>`;
 }
 function playerHtml(id){
   const s = STORY[id];
@@ -978,34 +1017,45 @@ function setPlay(btn, on){
   if (!on){ const p = btn.closest(".player"); if (p) p.querySelector(".prog span").style.width = "0%"; }
 }
 
-let STOPS = [], openStop = null, openDay = null, mapLines = [], mapVisible = true;
+let STOPS = [], openDay = null, mapLines = [], mapVisible = true, returnStop = null, allOpen = false;
 
 function renderDay(){
   const d = dayById();
   STOPS = buildStops(d);
-  if (openDay !== d.id){ openDay = d.id; openStop = 0; }
+  if (openDay !== d.id){ openDay = d.id; returnStop = null; allOpen = false; }
   document.documentElement.style.setProperty("--zc", d.color);
   $("zoneinfo").innerHTML = `<h2>${esc(d.title)}</h2><ul class="sum">` + d.sum.map(x => `<li>${esc(x)}</li>`).join("") + `</ul>` +
-    `<div class="legendg"><span class="gc gc-n">Noi</span><span class="gc gc-s">Sant Joan</span><span class="gc gc-g">Gòtic</span><span class="gc gc-all">Tutti</span></div>` +
-    `<p class="note">Il colore della linea dice chi si muove. Tocca una tappa per aprirla: spostamento, foto, racconto e audio.</p>` +
+    `<div class="legendg"><span class="gc gc-n">${glabel("n")}</span><span class="gc gc-s">${glabel("s")}</span><span class="gc gc-g">${glabel("g")}</span><span class="gc gc-all">${glabel("all")}</span></div>` +
+    `<p class="note">${sx().legend}</p>` +
+    `<p><button type="button" class="btn alt" id="xall">${sx().openAll}</button></p>` +
     (d.note ? `<p class="note">${esc(TCARD)}</p>` : "");
   $("stops").innerHTML = `<div class="stops">` + STOPS.map((s, i) => {
-    const open = i === openStop;
-    const last = i === STOPS.length - 1;
-    let body = s.transfers.map(transferHtml).join("");
+    let body = "";
     if (s.kind === "story") body += playerHtml(s.place);
     else if (s.text) body += `<p class="dotext">${esc(s.text)}</p>`;
     body += s.notes.map(n => `<p class="legnote">${esc(n)}</p>`).join("");
-    return `<div class="stop${open ? " open" : ""}${last ? " last" : ""}" data-i="${i}" style="--rail:${railBg(s.g)}">
+    return `<div class="stop${i === STOPS.length - 1 ? " last" : ""}" id="stop-${i}" style="--rail:${railBg(s.g)}">
       <div class="rail"><i class="dot"></i></div>
-      <div class="sw">${s.secStart ? `<div class="secl">${esc(s.sec.h)}</div>` : ""}
-        <div class="scard"><button type="button" class="shead" aria-expanded="${open}">
-          <span class="snum">${s.n}</span>
-          <span class="stxt"><strong>${esc(stopTitle(s))}</strong><span class="gline">${gchips(s.g)}</span><span class="ssub">${esc(stopPreview(s))}</span></span>
-          <span class="sopen"><span>Apri</span>${ic("chev")}</span></button>
-          <div class="sbody">${body}</div></div></div></div>`;
+      <div class="sw">${s.secStart ? `<div class="secl">${esc(s.sec.h)}</div>` : ""}${xferHtml(s, i)}
+        <div class="scard"><div class="shead"><span class="snum">${s.n}</span>
+          <div class="stxt"><strong>${esc(stopTitle(s))}</strong><span class="gline">${gchips(s.g)}</span></div>
+          <button type="button" class="smap" data-i="${i}" aria-label="${sx().onmap}" title="${sx().onmap}">${ic("map")}</button></div>
+          ${body ? `<div class="sbody">${body}</div>` : ""}</div></div></div>`;
   }).join("") + `</div>`;
-  $("stops").querySelectorAll(".shead").forEach(b => b.onclick = () => toggleStop(+b.closest(".stop").dataset.i, false));
+  $("stops").querySelectorAll(".xhead").forEach(b => b.onclick = () => {
+    const x = b.closest(".xfer"), on = !x.classList.contains("open");
+    x.classList.toggle("open", on); b.setAttribute("aria-expanded", on);
+    focusStop(on ? +x.dataset.i : null);
+  });
+  $("stops").querySelectorAll(".smap").forEach(b => b.onclick = () => {
+    returnStop = +b.dataset.i; focusStop(returnStop); updateFab();
+    $("map").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  $("xall").onclick = () => {
+    allOpen = !allOpen;
+    document.querySelectorAll(".xfer").forEach(x => { x.classList.toggle("open", allOpen); x.querySelector(".xhead").setAttribute("aria-expanded", allOpen); });
+    $("xall").textContent = allOpen ? sx().closeAll : sx().openAll;
+  };
   $("stops").querySelectorAll(".seg button").forEach(b => b.onclick = () => {
     const pl = b.closest(".player"), s = STORY[pl.dataset.s], t = b.dataset.t;
     stopSpeech();
@@ -1019,23 +1069,9 @@ function renderDay(){
   });
 }
 
-function toggleStop(i, fromMap){
-  stopSpeech();
-  const els = [...document.querySelectorAll(".stop")];
-  const wasOpen = openStop === i && !fromMap;
-  openStop = wasOpen ? null : i;
-  els.forEach((el, k) => {
-    const on = k === openStop;
-    el.classList.toggle("open", on);
-    el.querySelector(".shead").setAttribute("aria-expanded", on);
-  });
-  focusStop(openStop);
-  if (openStop !== null) els[openStop].scrollIntoView({ behavior:"smooth", block:"start" });
-}
-
 function focusStop(i){
   if (!map || typeof L === "undefined") return;
-  mapLines.forEach(m => m.ln.setStyle(i === null ? { weight:4, opacity:.85 } : { weight:m.i === i ? 8 : 3, opacity:m.i === i ? 1 : .3 }));
+  mapLines.forEach(m => m.lns.forEach(ln => ln.setStyle(i === null ? { weight:5, opacity:.9 } : { weight:m.i === i ? 9 : 3, opacity:m.i === i ? 1 : .3 })));
   if (i === null) return;
   const s = STOPS[i], pts = [];
   s.transfers.forEach(t => { pts.push([PP[t.a].lat, PP[t.a].lon], [PP[t.b].lat, PP[t.b].lon]); });
@@ -1062,20 +1098,21 @@ function fitTo(pts){
   setTimeout(() => { map.invalidateSize(); map.fitBounds(bounds); }, 120);
 }
 
+
 let showStops = false;
 function renderDayMap(){
   if (!ensureMap()) return;
   mapLines = [];
   const stopIds = new Set(STOPS.map(s => s.place));
   STOPS.forEach((s, i) => s.transfers.forEach(t => {
-    const ln = L.polyline([[PP[t.a].lat, PP[t.a].lon], [PP[t.b].lat, PP[t.b].lon]], { color:lineColor(t.g), weight:4, opacity:.85, dashArray:t.k === "walk" ? "6 8" : null }).addTo(layer);
-    mapLines.push({ ln, i });
+    const lns = legLines(t).map(o => L.polyline([[PP[t.a].lat, PP[t.a].lon], [PP[t.b].lat, PP[t.b].lon]], { color:o.color, weight:5, opacity:.9, dashArray:o.dashArray, dashOffset:o.dashOffset }).addTo(layer));
+    mapLines.push({ lns, i });
   }));
   const seen = new Set();
   STOPS.forEach(s => s.transfers.forEach(t => [t.a, t.b].forEach(id => {
     if (stopIds.has(id) || seen.has(id)) return;
     seen.add(id);
-    L.circleMarker([PP[id].lat, PP[id].lon], { radius:5, color:"#495057", weight:2, fillColor:"#ffffff", fillOpacity:1 }).addTo(layer).bindTooltip(PP[id].n);
+    L.circleMarker([PP[id].lat, PP[id].lon], { radius:5, color:"#495057", weight:2, fillColor:"#ffffff", fillOpacity:1 }).addTo(layer).bindTooltip(pname(id));
   })));
   const byPlace = {};
   STOPS.forEach((s, i) => { (byPlace[s.place] = byPlace[s.place] || []).push(i); });
@@ -1083,23 +1120,53 @@ function renderDayMap(){
     const s = STOPS[idxs[0]];
     const icon = L.divIcon({ className:"", html:`<div class="mk" style="background:${railBg(s.g)}">${s.n}</div>`, iconSize:[26,26], iconAnchor:[13,13] });
     L.marker([PP[id].lat, PP[id].lon], { icon }).addTo(layer)
-      .bindTooltip(idxs.map(k => STOPS[k].n).join(", ") + ". " + PP[id].n)
-      .on("click", () => toggleStop(idxs[0], true));
+      .bindTooltip(idxs.map(k => STOPS[k].n).join(", ") + ". " + pname(id))
+      .on("click", () => { const el = document.getElementById("stop-" + idxs[0]); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); });
   });
   const all = Object.keys(byPlace).concat([...seen]).filter(id => id !== "apt").map(id => [PP[id].lat, PP[id].lon]);
   fitTo(all);
-  setTimeout(() => focusStop(openStop), 200);
-  $("mapmsg").textContent = "I numeri sono le tappe. I punti bianchi sono fermate di passaggio. Le linee uniscono i punti in linea retta, non sono il percorso reale. L'aeroporto è fuori dalla vista.";
+  $("mapmsg").textContent = sx().mapmsg;
 }
 
-function updateFab(){ const f = $("mapfab"); if (f) f.hidden = mapVisible || dayId === "links"; }
+function updateFab(){
+  const f = $("mapfab"); if (!f) return;
+  if (dayId === "links" || dayId === "food"){ f.hidden = !(dayId === "food" && !mapVisible); if (!f.hidden){ f.dataset.mode = "map"; f.querySelector("span").textContent = sx().map; } return; }
+  if (!mapVisible){ f.hidden = false; f.dataset.mode = "map"; f.querySelector("span").textContent = sx().map; }
+  else if (returnStop !== null){ f.hidden = false; f.dataset.mode = "back"; f.querySelector("span").textContent = sx().back(returnStop + 1); }
+  else f.hidden = true;
+}
 function setupFab(){
   const f = $("mapfab");
   if (!f || typeof IntersectionObserver === "undefined") return;
   new IntersectionObserver(es => { mapVisible = es[0].isIntersecting; updateFab(); }).observe($("map"));
-  f.onclick = () => $("map").scrollIntoView({ behavior:"smooth", block:"start" });
+  f.onclick = () => {
+    if (f.dataset.mode === "back" && returnStop !== null){
+      const el = document.getElementById("stop-" + returnStop); returnStop = null; updateFab();
+      if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+    } else $("map").scrollIntoView({ behavior:"smooth", block:"start" });
+  };
 }
 
+/* ---------- Traduzione spagnola dei testi della pagina ---------- */
+const RX = [
+  [/^circa (\d+) min a piedi, stima con i bambini ·$/, (m, a) => `unos ${a} min a pie, estimación con niños ·`],
+  [/^Circa (\d+) min a piedi da (.+) \(stima\)\.$/, (m, a, b) => `Unos ${a} min a pie desde ${trText(b)} (estimación).`]
+];
+function trText(t){
+  if (ES[t]) return ES[t];
+  for (const [re, f] of RX){ if (re.test(t)) return t.replace(re, f); }
+  if (t.includes(" → ")) return t.split(" → ").map(trText).join(" → ");
+  if (t.includes(" · ")) return t.split(" · ").map(trText).join(" · ");
+  return t;
+}
+function translateDOM(){
+  if (lang !== "es" || typeof ES === "undefined") return;
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    (n.parentElement && !/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => { const raw = n.nodeValue, t = raw.trim(), r = trText(t); if (r !== t) n.nodeValue = raw.replace(t, r); });
+  document.querySelectorAll("[aria-label],[title],[alt]").forEach(el => ["aria-label","title","alt"].forEach(a => { const v = el.getAttribute(a); if (v && ES[v]) el.setAttribute(a, ES[v]); }));
+}
 const HOMES = [
   { id:"room", label:"Room Casa Gràcia" },
   { id:"hostal", label:"Hostal Fernando (Amici Gòtic)" },
@@ -1235,6 +1302,7 @@ function render(){
   else { renderDay(); renderDayMap(); }
   renderCredits();
   updateFab();
+  translateDOM();
   if (synth && !pickVoice() && synth.getVoices().length) $("mapmsg").textContent = UI[lang].novoice;
 }
 
