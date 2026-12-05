@@ -223,17 +223,6 @@ figcaption a{color:inherit}
 .credits li{margin:3px 0}
 .credits,.credits a,.note a{overflow-wrap:anywhere}
 
-/* ---------- Cambio giorno (View Transitions) ---------- */
-#zoneinfo{view-transition-name:dayinfo}
-#stops{view-transition-name:daystops}
-::view-transition-old(root),::view-transition-new(root){animation:none}
-::view-transition-group(dayinfo),::view-transition-group(daystops){animation-duration:.5s;animation-timing-function:var(--ease-out)}
-::view-transition-old(dayinfo),::view-transition-old(daystops){animation:vt-out .28s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(dayinfo),::view-transition-new(daystops){animation:vt-in .55s var(--ease-out) .06s both}
-@keyframes vt-out{to{opacity:0;transform:translateX(calc(var(--vd,1) * -36px))}}
-@keyframes vt-in{from{opacity:0;transform:translateX(calc(var(--vd,1) * 48px))}}
-html[data-dir="prev"]{--vd:-1}
-
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
@@ -278,6 +267,13 @@ html[data-dir="prev"]{--vd:-1}
 /* ---------- Foto (Wikimedia Commons, licenze libere) ---------- */
 const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 const IMG = {
+  reial:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/136_Pla%C3%A7a_Reial_%28Barcelona%29%2C_fanal_de_Gaud%C3%AD.jpg/960px-136_Pla%C3%A7a_Reial_%28Barcelona%29%2C_fanal_de_Gaud%C3%AD.jpg",page:"https://commons.wikimedia.org/wiki/File:136_Pla%C3%A7a_Reial_(Barcelona),_fanal_de_Gaud%C3%AD.jpg",artist:"Enric",lic:"CC BY-SA 4.0"},
+  virreina:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Esgl%C3%A9sia_de_Sant_Joan_de_Gr%C3%A0cia%2C_Barcelona%2C_Pla%C3%A7a_de_la_Virreina%2C_Barcelona.jpg/960px-Esgl%C3%A9sia_de_Sant_Joan_de_Gr%C3%A0cia%2C_Barcelona%2C_Pla%C3%A7a_de_la_Virreina%2C_Barcelona.jpg",page:"https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Joan_de_Gr%C3%A0cia,_Barcelona,_Pla%C3%A7a_de_la_Virreina,_Barcelona.jpg",artist:"Joe Mabel",lic:"CC BY-SA 4.0"},
+  colom:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Mirador_de_Colom_-_panoramio.jpg/960px-Mirador_de_Colom_-_panoramio.jpg",page:"https://commons.wikimedia.org/wiki/File:Mirador_de_Colom_-_panoramio.jpg",artist:"Mister No",lic:"CC BY 3.0"},
+  fusta:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/006_Moll_de_la_Fusta_%28Barcelona%29.jpg/960px-006_Moll_de_la_Fusta_%28Barcelona%29.jpg",page:"https://commons.wikimedia.org/wiki/File:006_Moll_de_la_Fusta_(Barcelona).jpg",artist:"Enric",lic:"CC BY-SA 4.0"},
+  barca:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Promenade_and_beach%2C_Platja_de_la_Barceloneta%2C_Barcelona%2C_2015.jpg/960px-Promenade_and_beach%2C_Platja_de_la_Barceloneta%2C_Barcelona%2C_2015.jpg",page:"https://commons.wikimedia.org/wiki/File:Promenade_and_beach,_Platja_de_la_Barceloneta,_Barcelona,_2015.jpg",artist:"DimiTalen",lic:"CC0"},
+  cat:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Placa_Catalunya%2C_Barcelona_%28P1170670%29.jpg/960px-Placa_Catalunya%2C_Barcelona_%28P1170670%29.jpg",page:"https://commons.wikimedia.org/wiki/File:Placa_Catalunya,_Barcelona_(P1170670).jpg",artist:"Matti Blume",lic:"CC BY-SA 4.0"},
+  born:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Llums_de_Nadal_al_passeig_del_Born_-_20221206_202254.jpg/960px-Llums_de_Nadal_al_passeig_del_Born_-_20221206_202254.jpg",page:"https://commons.wikimedia.org/wiki/File:Llums_de_Nadal_al_passeig_del_Born_-_20221206_202254.jpg",artist:"Pere López Brosa",lic:"CC BY-SA 4.0"},
   gracia_vila:{src:W+"c/cc/509_Festa_Major_de_Gr%C3%A0cia_2023_%28Barcelona%29%2C_pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia.jpg/960px-509_Festa_Major_de_Gr%C3%A0cia_2023_%28Barcelona%29%2C_pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia.jpg",page:"https://commons.wikimedia.org/wiki/File:509_Festa_Major_de_Gr%C3%A0cia_2023_(Barcelona),_pla%C3%A7a_de_la_Vila_de_Gr%C3%A0cia.jpg",artist:"Enric",lic:"CC BY-SA 4.0"},
   pg_ingresso:{src:W+"b/bf/Park_G%C3%BCell_-_Pabell%C3%B3n_de_entrada.jpg/960px-Park_G%C3%BCell_-_Pabell%C3%B3n_de_entrada.jpg",page:"https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_-_Pabell%C3%B3n_de_entrada.jpg",artist:"Imelenchon",lic:"Public domain"},
   pg_drago:{src:W+"b/b7/Barcelona_Parc_G%C3%BCell_el_drac.jpg/960px-Barcelona_Parc_G%C3%BCell_el_drac.jpg",page:"https://commons.wikimedia.org/wiki/File:Barcelona_Parc_G%C3%BCell_el_drac.jpg",artist:"Isiwal",lic:"CC BY-SA 3.0"},
@@ -333,7 +329,7 @@ const ZONES = [
           es:"Esta es una de las plazas más alegres de Gràcia. Aquí no hay coches: los niños corren, los vecinos se saludan y por la tarde hay un ir y venir de gente con un helado o un refresco en la mano. Juego: ¿quién encuentra primero un perro, una bicicleta y a alguien que toque un instrumento? Durante la fiesta de agosto aquí hay conciertos y juegos para todos."},
     adults:{it:"Plaça del Sol è uno dei luoghi dove si capisce meglio la vita di Gràcia: tavolini all'aperto, famiglie, ragazzi, musica. È un esempio di come il quartiere viva la strada come estensione di casa. Durante la Festa Major ospita concerti e tradizioni popolari. Un buon posto per una sosta e una cena tranquilla dopo l'arrivo.",
             es:"La Plaça del Sol es uno de los lugares donde mejor se entiende la vida de Gràcia: terrazas, familias, jóvenes, música. Es un ejemplo de cómo el barrio vive la calle como una extensión de casa. Durante la Festa Major acoge conciertos y tradiciones populares. Un buen sitio para una pausa y una cena tranquila tras la llegada."} },
-  { id:"virreina", lat:41.40495, lon:2.15723, img:null,
+  { id:"virreina", lat:41.40495, lon:2.15723, img:"virreina",
     title:{it:"Plaça de la Virreina: la piazza della viceregina", es:"Plaça de la Virreina: la plaza de la virreina"},
     kids:{it:"Eccoci in una delle piazze più tranquille di Gràcia. Il nome viene da una 'viceregina': la moglie di un viceré, cioè di un governatore che comandava per conto del re in terre molto lontane, in America. Si dice che avesse qui la sua casa di campagna, quando Gràcia era ancora un paese di orti. Gioco: cerca il campanile della chiesa, poi conta quanti tavolini all'aperto vedi.",
           es:"Aquí estamos, en una de las plazas más tranquilas de Gràcia. El nombre viene de una 'virreina': la esposa de un virrey, es decir, de un gobernador que mandaba en nombre del rey en tierras muy lejanas, en América. Se dice que tenía aquí su casa de campo, cuando Gràcia todavía era un pueblo de huertos. Juego: busca el campanario de la iglesia y luego cuenta cuántas mesas de terraza ves."},
@@ -409,13 +405,13 @@ const ZONES = [
           es:"¡Busca el Caga Tió: un tronco con cara sonriente y un gorro rojo! Los niños catalanes lo 'alimentan' cada día antes de Navidad, lo tapan con una manta y luego lo golpean cantando una canción para que 'haga' los regalos. Y luego el caganer: un pastorcillo que se esconde en el belén y hace sus necesidades. ¡Sí, es todo verdad, y trae suerte!"},
     adults:{it:"La Fira de Santa Llúcia, dedicata alla santa del 13 dicembre, è una tradizione di oltre due secoli. Si vendono muschio, alberi di Natale e statuine per il presepe, compresi il caganer (simbolo di fertilità e buona sorte) e il Caga Tió. Le date del 2026 non sono confermate: controllate prima su firadesantallucia.com.",
             es:"La Fira de Santa Llúcia, dedicada a la santa del 13 de diciembre, es una tradición de más de dos siglos. Se venden musgo, árboles de Navidad y figuras para el belén, incluidos el caganer (símbolo de fertilidad y buena suerte) y el Caga Tió. Las fechas de 2026 no están confirmadas: comprobadlas antes en firadesantallucia.com."} },
-  { id:"reial", lat:41.3801, lon:2.17526, img:null,
+  { id:"reial", lat:41.3801, lon:2.17526, img:"reial",
     title:{it:"Plaça Reial: i lampioni di Gaudí", es:"Plaça Reial: las farolas de Gaudí"},
     kids:{it:"Questa piazza è piena di segreti! Alza lo sguardo ai lampioni: li ha disegnati Gaudí quando era ancora un giovane architetto. In cima hanno l'elmo con le ali di Mercurio, il messaggero degli dei, e un bastone con due serpenti attorcigliati. Al centro c'è una fontana con tre signore di pietra, le Tre Grazie. Gioco: quante palme riesci a contare? E quanti archi ci sono attorno alla piazza?",
           es:"¡Esta plaza está llena de secretos! Mira hacia arriba, a las farolas: las diseñó Gaudí cuando todavía era un joven arquitecto. Arriba llevan el casco con alas de Mercurio, el mensajero de los dioses, y un bastón con dos serpientes enroscadas. En el centro hay una fuente con tres señoras de piedra, las Tres Gracias. Juego: ¿cuántas palmeras puedes contar? ¿Y cuántos arcos hay alrededor de la plaza?"},
     adults:{it:"La Plaça Reial fu costruita a metà Ottocento, tra il 1848 e il 1859 circa, al posto di un convento di cappuccini, su progetto di Francesc Daniel Molina: una piazza neoclassica chiusa da portici, sul modello delle piazze francesi. Nel 1879 il giovane Gaudí disegnò i lampioni, tra i suoi primi lavori pubblici a Barcellona, con l'elmo di Mercurio e il caduceo. Nel Novecento ebbe fama di luogo poco raccomandabile; oggi è piena di locali, ma di sera conviene tenere d'occhio borse e telefoni.",
             es:"La Plaça Reial se construyó a mediados del siglo XIX, entre 1848 y 1859 aproximadamente, en el solar de un convento de capuchinos, según proyecto de Francesc Daniel Molina: una plaza neoclásica cerrada por soportales, siguiendo el modelo de las plazas francesas. En 1879 el joven Gaudí diseñó las farolas, de sus primeras obras públicas en Barcelona, con el casco de Mercurio y el caduceo. En el siglo XX tuvo fama de lugar poco recomendable; hoy está llena de locales, pero de noche conviene vigilar bolsos y teléfonos."} },
-  { id:"cat", lat:41.38775, lon:2.1702, img:null,
+  { id:"cat", lat:41.38775, lon:2.1702, img:"cat",
     title:{it:"Plaça de Catalunya: il cuore della città", es:"Plaça de Catalunya: el corazón de la ciudad"},
     kids:{it:"Eccoci nel cuore di Barcellona! Questa piazza è come un grande incrocio. Da una parte c'è la città vecchia, con le stradine strette. Dall'altra la città nuova, con le strade larghe e dritte. E sotto i tuoi piedi? Un mondo nascosto! Lì sotto passano metro e treni, tantissimi. Guarda i piccioni: qui ce ne sono a centinaia. E cerca una scultura strana, che sembra una scala messa a testa in giù.",
           es:"¡Aquí estamos, en el corazón de Barcelona! Esta plaza es como un gran cruce. A un lado está la ciudad vieja, con las callejuelas estrechas. Al otro, la ciudad nueva, con las calles anchas y rectas. ¿Y bajo tus pies? ¡Un mundo escondido! Ahí abajo pasan metros y trenes, muchísimos. Mira las palomas: aquí hay cientos. Y busca una escultura rara, que parece una escalera puesta del revés."},
@@ -447,7 +443,7 @@ const ZONES = [
           es:"Un arco de triunfo un poco raro: ¡no celebra una batalla, sino una gran feria! Se construyó para recibir a los visitantes de la Exposición Universal de 1888. Es de ladrillo rojo, con decoración de estilo neomudéjar. Mira las esculturas: Barcelona dando la bienvenida a sus invitados."},
     adults:{it:"Progettato da Josep Vilaseca, l'arco fu l'ingresso monumentale all'Esposizione Universale del 1888. L'uso del mattone rosso e delle decorazioni neomudéjar lo distingue dai tipici archi trionfali. Un grande viale alberato, il Passeig de Lluís Companys, lo collega al parco.",
             es:"Diseñado por Josep Vilaseca, el arco fue la entrada monumental a la Exposición Universal de 1888. El uso del ladrillo rojo y de la decoración neomudéjar lo distingue de los típicos arcos de triunfo. Un gran paseo arbolado, el Passeig de Lluís Companys, lo conecta con el parque."} },
-  { id:"born", lat:41.38502, lon:2.18285, img:null,
+  { id:"born", lat:41.38502, lon:2.18285, img:"born",
     title:{it:"Passeig del Born: il viale dei tornei", es:"Passeig del Born: el paseo de los torneos"},
     kids:{it:"Sai cosa vuol dire Born? Una volta, su questo lungo viale, si facevano i tornei! Cavalieri con le armature, cavalli, lance... e tutta la gente intorno a fare il tifo. Qui c'erano anche feste e mercati. In fondo al viale vedi un grande edificio di ferro? Era il mercato. Oggi, sotto il suo tetto, si vedono i resti di un vecchio quartiere: strade e case di più di trecento anni fa!",
           es:"¿Sabes qué quiere decir Born? Antiguamente, en este largo paseo, ¡se celebraban torneos! Caballeros con armadura, caballos, lanzas... y toda la gente alrededor animando. Aquí también había fiestas y mercados. Al fondo del paseo, ¿ves un gran edificio de hierro? Era el mercado. Hoy, bajo su techo, se ven los restos de un antiguo barrio: ¡calles y casas de hace más de trescientos años!"},
@@ -493,19 +489,19 @@ const ZONES = [
   info:{it:"Circa 2-3 ore. Dal Mirador de Colom lungo il mare fino alla Barceloneta, con il Nadal al Port.",
         es:"Aprox. 2-3 horas. Del Mirador de Colom por el mar hasta la Barceloneta, con el Nadal al Port."},
   stops:[
-  { id:"colom", lat:41.3758, lon:2.17777, img:null,
+  { id:"colom", lat:41.3758, lon:2.17777, img:"colom",
     title:{it:"Il Mirador de Colom: dove indica Colombo?", es:"El Mirador de Colom: ¿adónde señala Colón?"},
     kids:{it:"Alza gli occhi: questa colonna è alta come un palazzo di venti piani! In cima c'è Cristoforo Colombo che indica il mare. Molti pensano che indichi l'America, ma in realtà guarda verso il Mediterraneo. Mistero! Gioco: cerca i leoni di bronzo alla base della colonna. Con un piccolo ascensore si può salire fino a un balcone panoramico (orari e biglietto da verificare).",
           es:"Levanta la vista: ¡esta columna es tan alta como un edificio de veinte plantas! Arriba está Cristóbal Colón señalando el mar. Mucha gente cree que señala América, pero en realidad mira hacia el Mediterráneo. ¡Misterio! Juego: busca los leones de bronce en la base de la columna. Con un pequeño ascensor se puede subir a un balcón panorámico (horarios y entrada por comprobar)."},
     adults:{it:"Il monumento a Colombo fu inaugurato per l'Esposizione Universale del 1888: una colonna di ferro alta una sessantina di metri, progettata da Gaietà Buïgas. Secondo la tradizione, Colombo fu ricevuto a Barcellona dai Re Cattolici nel 1493, al ritorno dal primo viaggio, e da qui nasce l'idea del monumento. La statua indica il mare aperto, ma non verso l'America: guarda verso il Mediterraneo. Un ascensore porta al belvedere in cima (orari e biglietto da verificare).",
             es:"El monumento a Colón se inauguró para la Exposición Universal de 1888: una columna de hierro de unos sesenta metros, proyectada por Gaietà Buïgas. Según la tradición, Colón fue recibido en Barcelona por los Reyes Católicos en 1493, a su regreso del primer viaje, y de ahí nace la idea del monumento. La estatua señala el mar abierto, pero no hacia América: mira hacia el Mediterráneo. Un ascensor lleva al mirador de arriba (horarios y entrada por comprobar)."} },
-  { id:"fusta", lat:41.37812, lon:2.1808, img:null,
+  { id:"fusta", lat:41.37812, lon:2.1808, img:"fusta",
     title:{it:"Moll de la Fusta: il molo del legno", es:"Moll de la Fusta: el muelle de la madera"},
     kids:{it:"Moll de la Fusta vuol dire 'molo del legno': tanto tempo fa qui arrivavano le navi cariche di tronchi e tavole. Oggi non ci sono più tronchi, ma palme, passeggiata e, in questi giorni, giostre e bancarelle del Nadal al Port. Poco prima di qui c'è la Rambla de Mar, una passerella di legno che ondeggia come le onde e può spostarsi per far passare le barche. Prova a camminarci come su una nave!",
           es:"Moll de la Fusta significa 'muelle de la madera': hace mucho tiempo aquí llegaban barcos cargados de troncos y tablones. Hoy ya no hay troncos, pero hay palmeras, paseo y, estos días, atracciones y puestos del Nadal al Port. Poco antes de aquí está la Rambla de Mar, una pasarela de madera que ondula como las olas y puede moverse para dejar pasar los barcos. ¡Prueba a caminar como en un barco!"},
     adults:{it:"Il Moll de la Fusta, 'molo del legname', era uno dei moli del porto dove si scaricava il legno. Negli anni Ottanta, in vista delle Olimpiadi del 1992, il lungomare fu rifatto: palme, terrazze e passeggiata che hanno riaperto la città verso il mare. Poco lontano, vicino al porto, si vede il Cap de Barcelona, la grande scultura colorata di Roy Lichtenstein del 1992, con un omaggio al trencadís di Gaudí. La Rambla de Mar, passerella di legno, porta al Port Vell.",
             es:"El Moll de la Fusta, 'muelle de la madera', era uno de los muelles del puerto donde se descargaba la madera. En los años ochenta, de cara a los Juegos Olímpicos de 1992, el paseo marítimo se rehízo: palmeras, terrazas y paseo que reabrieron la ciudad al mar. No lejos, cerca del puerto, se ve el Cap de Barcelona, la gran escultura colorida de Roy Lichtenstein de 1992, con un homenaje al trencadís de Gaudí. La Rambla de Mar, pasarela de madera, lleva al Port Vell."} },
-  { id:"barca", lat:41.37933, lon:2.19297, img:null,
+  { id:"barca", lat:41.37933, lon:2.19297, img:"barca",
     title:{it:"La Barceloneta: la piccola Barcellona", es:"La Barceloneta: la pequeña Barcelona"},
     kids:{it:"La Barceloneta vuol dire 'la piccola Barcellona'. Ha le strade strette e dritte come una scacchiera e le casette basse, perché è nata come quartiere dei pescatori. Anche d'inverno puoi toccare la sabbia e guardare le onde. Gioco: cerca, camminando sulla spiaggia, la torre fatta di cubi di metallo arrugginito, e conta quante barche vedi all'orizzonte.",
           es:"La Barceloneta significa 'la pequeña Barcelona'. Tiene calles estrechas y rectas como un tablero y casitas bajas, porque nació como barrio de pescadores. Incluso en invierno puedes tocar la arena y mirar las olas. Juego: caminando por la playa, busca la torre hecha de cubos de metal oxidado, y cuenta cuántos barcos ves en el horizonte."},
@@ -1566,19 +1562,43 @@ const ICO = {
 };
 let lastInd = null;
 const ORDER = () => DAYS.map(d => d.id).concat(["food", "links"]);
+let switching = false;
 function goDay(id){
-  if (id === dayId) return;
+  if (id === dayId || switching) return;
   stopSpeech();
-  const o = ORDER();
-  document.documentElement.dataset.dir = o.indexOf(id) >= o.indexOf(dayId) ? "next" : "prev";
-  const go = () => {
-    dayId = id; render();
-    const top = $("map").getBoundingClientRect().top + scrollY - 84;
-    if (scrollY > top) scrollTo({ top, behavior:"instant" });
+  const o = ORDER(), dir = o.indexOf(id) >= o.indexOf(dayId) ? 1 : -1;
+  const bar = $("chips");
+  bar.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.d === id));
+  placeInd();
+  const top = Math.max(0, $("map").getBoundingClientRect().top + scrollY - 84);
+  const jump = scrollY > top;
+  const els = [$("zoneinfo"), $("stops")];
+  const swap = () => { dayId = id; render(); if (jump) scrollTo({ top, behavior:"instant" }); };
+  if (RM || !els[0].animate){ swap(); return; }
+  switching = true;
+  const ease = "cubic-bezier(.16,1,.3,1)";
+  const outs = els.map(e => e.animate([{ opacity:1, transform:"none" }, { opacity:0, transform:`translateX(${-24 * dir}px)` }], { duration:170, easing:"cubic-bezier(.4,0,1,1)", fill:"forwards" }));
+  if (jump) outs.push($("map").animate([{ opacity:1 }, { opacity:.35 }], { duration:170, fill:"forwards" }));
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    swap();
+    outs.forEach(a => a.cancel());
+    const ins = els.map((e, i) => e.animate([{ opacity:0, transform:`translateX(${32 * dir}px)` }, { opacity:1, transform:"none" }], { duration:460, delay:i * 50, easing:ease, fill:"backwards" }));
+    setTimeout(() => ins.forEach(x => { if (x.playState !== "finished") x.finish(); }), 1200);
+    if (jump) $("map").animate([{ opacity:.35 }, { opacity:1 }], { duration:400, easing:ease });
+    switching = false;
   };
-  if (document.startViewTransition && !RM) document.startViewTransition(go); else go();
+  Promise.all(outs.map(a => a.finished)).then(finish, finish);
+  setTimeout(finish, 260);
 }
 renderDayChips = function(){
+  const bar0 = $("chips");
+  if (bar0.dataset.lang === lang && bar0.querySelector(".cind")){
+    bar0.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.d === dayId));
+    placeInd(); return;
+  }
+  bar0.dataset.lang = lang;
   const tabEs = t => (lang === "es" && ES[t]) ? ES[t] : t;
   const days = DAYS.map(d => {
     const [w, n] = tabEs(d.tab).split(" ");
@@ -1594,6 +1614,7 @@ function placeInd(){
   const bar = $("chips"), ind = bar.querySelector(".cind"), act = bar.querySelector('.chip[aria-pressed="true"]');
   if (!ind || !act) return;
   const to = { x:act.offsetLeft, w:act.offsetWidth };
+  if (lastInd && lastInd.x === to.x && lastInd.w === to.w && ind.style.width) return;
   const from = lastInd || to;
   ind.style.transition = "none";
   ind.style.width = from.w + "px"; ind.style.transform = `translateX(${from.x}px)`;
